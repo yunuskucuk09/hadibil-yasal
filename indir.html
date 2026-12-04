@@ -52,7 +52,8 @@
   // Grup daveti (?grup=HB-1234): kod Play kurulum bilgisine de yazılır, Android'de kurup hesap açınca gruba kendiliğinden katılınır
   var grup = (Q.get('grup') || '').trim(); if (!/^[A-Z0-9ÇĞİÖŞÜ]{1,5}-?[0-9]{4}$/.test(grup)) grup = '';
   var oda = (Q.get('oda') || '').toUpperCase(); if (!/^[A-Z]{3}-[0-9]{2}$/.test(oda)) oda = '';
-  var ref = [k ? 'davet=' + k : '', kay ? 'kaynak=' + kay : '', grup ? 'grup=' + encodeURIComponent(grup) : ''].filter(Boolean).join('&');
+  // utm_source/utm_medium: Play Console kaynağı kendisi gösterir (Kullanıcı edinme › UTM; uygulama izni gerekmez). kaynak= uygulama sayacı için kalır.
+  var ref = [k ? 'davet=' + k : '', kay ? 'kaynak=' + kay : '', kay ? 'utm_source=' + kay + '&utm_medium=link' : '', grup ? 'grup=' + encodeURIComponent(grup) : ''].filter(Boolean).join('&');
   var play = PLAY ? (ref ? PLAY + '&referrer=' + encodeURIComponent(ref) : PLAY) : '';
   if (kay && IOS) IOS += (IOS.indexOf('?') < 0 ? '?' : '&') + 'ct=' + kay;
   if (play) document.getElementById('play').href = play;
