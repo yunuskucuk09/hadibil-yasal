@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hadi Bil · Kaydır ve yarış</title>
+<meta name="description" content="Bir soru, bir rakip, 100 kişilik Arena ve Bakır’dan Efsane’ye lig. Hadi Bil’i kaydırarak tanı.">
+<link rel="canonical" href="https://hadibilapp.com.tr/deneyim.html">
+<meta name="theme-color" content="#16123A">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="192x192" href="ikon-192.png">
+<link rel="preload" as="image" href="ekran-1.webp" type="image/webp">
+<link rel="stylesheet" href="yazi/yazi.css">
+<style>
+:root{--gece:#16123A;--gece2:#211B52;--gece3:#2A2366;--mor:#5B3DF5;--mor2:#A897FF;--turuncu:#FF8A3D;--turuncu2:#C9621F;--sari:#FFD84D;--lavanta:#F4F2FB;--yesil:#3DDC97;--kirmizi:#FF5A5F;
+--bas:"Bricolage Grotesque",system-ui,sans-serif;--govde:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--gece);color:#fff;font:16px/1.55 var(--govde);-webkit-font-smoothing:antialiased}
+body{overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sari);outline-offset:3px;border-radius:8px}
+.gz{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Üst */
+.ust{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:12px;padding:14px clamp(16px,3vw,32px);background:linear-gradient(var(--gece) 30%,rgba(22,18,58,0))}
+.marka{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px/1 var(--bas);letter-spacing:-.02em}
+.marka img{width:34px;height:34px;border-radius:10px}
+.ust .indir{margin-left:auto;background:var(--turuncu);color:var(--gece);text-decoration:none;font-weight:800;padding:10px 16px;border-radius:12px;box-shadow:0 3px 0 var(--turuncu2)}
+.cizgi{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--genel,0));background:linear-gradient(90deg,var(--sari),var(--turuncu));z-index:31}
+
+.sahne{position:relative}
+.sahne>.sabit{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:72px clamp(16px,4vw,48px) 24px}
+.etiket{display:inline-block;font:800 13px/1 var(--govde);letter-spacing:.06em;color:var(--sari);margin:0 0 16px}
+h1,h2{font-family:var(--bas);font-weight:800;letter-spacing:-.035em;margin:0}
+h2{font-size:clamp(34px,6vw,76px);line-height:.98}
+.alt{color:#CFC8F7;font-size:clamp(16px,1.5vw,19px);max-width:31em;margin:16px 0 0}
+.satir{display:block;overflow:hidden;padding-bottom:.06em}
+.satir>span{display:inline-block;will-change:transform}
+
+/* 0 · Açılış: telefon turu */
+#acilis .ic{justify-content:space-between;gap:clamp(20px,5vw,80px);max-width:1240px;margin:0 auto}
+#acilis h1{font-size:clamp(46px,8.4vw,120px);line-height:.92}
+#acilis h1 .vurgu{color:var(--sari)}
+.anlat{flex:1 1 0;min-width:0;position:relative;z-index:2}
+.adimlar{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:4px;max-width:420px}
+.adimlar li{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-top:1px solid rgba(255,255,255,.1);opacity:.35;transition:opacity .3s}
+.adimlar li.on{opacity:1}
+.adimlar b{font:800 22px/1.1 var(--bas)}
+.adimlar span{color:#CFC8F7;font-size:15px}
+.adimlar i{font-style:normal;font:800 13px/1 var(--govde);color:var(--sari);min-width:2ch}
+.sahnelik{flex:0 0 auto;perspective:1400px;position:relative}
+.tel{width:clamp(220px,24vw,330px);aspect-ratio:520/1013;border-radius:clamp(30px,3.4vw,46px);background:#0B0920;padding:clamp(8px,.9vw,12px);
+  box-shadow:0 0 0 2px #3A3270,0 50px 120px -30px rgba(91,61,245,.65),0 30px 60px -30px rgba(0,0,0,.8);transform-style:preserve-3d;will-change:transform}
+.ekran{position:relative;width:100%;height:100%;border-radius:clamp(22px,2.6vw,36px);overflow:hidden;background:#fff}
+.ekran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.parilti{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 65%);mix-blend-mode:screen;pointer-events:none}
+.kure{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;will-change:transform}
+.kure.a{width:46vmax;height:46vmax;background:#3B22C8;left:-12vmax;top:-14vmax}
+.kure.b{width:34vmax;height:34vmax;background:#C9621F;right:-10vmax;bottom:-16vmax;opacity:.35}
+.kaydir{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:700 13px/1 var(--govde);color:#9C94C9;display:flex;flex-direction:column;align-items:center;gap:8px}
+.kaydir i{width:2px;height:34px;background:linear-gradient(var(--sari),transparent);animation:ak 1.6s ease-in-out infinite}
+@keyframes ak{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* 1 · Soru */
+#soru .kart{width:min(720px,100%);position:relative}
+.ust-sira{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.kat{background:var(--gece3);border-radius:10px;padding:7px 11px;font-weight:800;font-size:13px;color:#BDB2FF}
+.halka{width:54px;height:54px;margin-left:auto;position:relative}
+.halka svg{width:100%;height:100%;transform:rotate(-90deg)}
+.halka circle{fill:none;stroke-width:6}
+.halka .z{stroke:rgba(255,255,255,.12)}.halka .d{stroke:var(--sari);stroke-linecap:round;stroke-dasharray:151;stroke-dashoffset:var(--o,0)}
+.halka b{position:absolute;inset:0;display:grid;place-items:center;font:800 20px/1 var(--bas);font-variant-numeric:tabular-nums}
+.metin{font:800 clamp(28px,4.8vw,56px)/1.08 var(--bas);letter-spacing:-.025em;margin:0 0 30px}
+.metin .k{display:inline-block;will-change:transform,opacity}
+.siklar{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;padding:0;margin:0;perspective:900px}
+.siklar li{position:relative;display:flex;align-items:center;gap:12px;background:#fff;color:var(--gece);border-radius:18px;padding:16px 18px;font:800 clamp(19px,2.4vw,26px)/1 var(--bas);transform-origin:50% 100%;will-change:transform,opacity;transition:background .3s,color .3s,box-shadow .3s}
+.siklar li b{width:34px;height:34px;border-radius:10px;background:var(--lavanta);display:grid;place-items:center;font-size:16px;flex:0 0 auto;transition:background .3s}
+.siklar li.dogru{background:var(--yesil);color:#06331F;box-shadow:0 0 0 4px rgba(61,220,151,.25),0 20px 50px -10px rgba(61,220,151,.55)}.siklar li.dogru b{background:#fff}
+.kivilcim{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:3px;pointer-events:none;opacity:0}
+.puan{position:absolute;right:-2%;top:-14%;font:800 clamp(44px,7vw,92px)/1 var(--bas);color:var(--sari);text-shadow:0 6px 0 var(--turuncu2);opacity:0;will-change:transform,opacity}
+.perde{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:var(--gece);clip-path:circle(0% at 50% 60%);will-change:clip-path;padding:0 20px}
+.perde .sayi{font:800 clamp(72px,16vw,200px)/.88 var(--bas);letter-spacing:-.05em;color:var(--sari);font-variant-numeric:tabular-nums}
+
+/* 2 · Düello */
+#duello .ic{flex-direction:column;text-align:center;gap:clamp(24px,5vh,56px)}
+.arena-d{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(8px,4vw,64px);align-items:center;width:min(980px,100%)}
+.oyuncu{will-change:transform}
+.av{width:clamp(76px,10vw,124px);aspect-ratio:1;border-radius:32%;margin:0 auto 12px;display:grid;place-items:center;font:800 clamp(30px,4vw,46px)/1 var(--bas);color:var(--gece)}
+.oyuncu .ad{font:800 18px/1 var(--bas);color:#CFC8F7}
+.oyuncu .skor{font:800 clamp(46px,7vw,92px)/1 var(--bas);font-variant-numeric:tabular-nums;margin-top:8px}
+.pipler{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:14px auto 0;max-width:270px}
+.pipler i{width:clamp(12px,1.8vw,20px);aspect-ratio:1;border-radius:6px;background:rgba(255,255,255,.12);transition:background .25s,transform .25s}
+.pipler i.d{background:var(--yesil);transform:scale(1.12)}.pipler i.y{background:var(--kirmizi)}
+.vs{font:800 clamp(30px,5vw,64px)/1 var(--bas);color:var(--turuncu)}
+.duello-son{font:800 clamp(20px,2.8vw,30px)/1.25 var(--bas);opacity:0}
+.duello-son em{font-style:normal;color:var(--sari)}
+
+/* 3 · Arena */
+#arena .ic{max-width:1200px;margin:0 auto;gap:clamp(24px,5vw,80px)}
+#arena .sol{flex:1 1 0;min-width:0}
+.saat{display:inline-flex;align-items:baseline;gap:10px;background:var(--gece3);border-radius:14px;padding:8px 14px;margin-bottom:18px;font-weight:800;color:#BDB2FF}
+.saat b{font:800 24px/1 var(--bas);color:#fff}
+.sayaclar{display:flex;gap:32px;margin-top:26px}
+.sayaclar div{font:800 clamp(44px,5.6vw,72px)/1 var(--bas);font-variant-numeric:tabular-nums}
+.sayaclar small{display:block;font:700 13px/1.2 var(--govde);color:#CFC8F7;margin-top:6px}
+.kazan{font:800 clamp(24px,3vw,36px)/1.15 var(--bas);color:var(--sari);margin-top:22px;opacity:0}
+.izgara{flex:0 0 auto;position:relative;width:min(460px,42vw);aspect-ratio:1}
+.izgara i{position:absolute;width:7.2%;aspect-ratio:1;border-radius:50%;background:var(--mor2);will-change:transform,opacity}
+.gunes{position:absolute;left:50%;top:50%;width:28%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF3B0,var(--sari) 45%,var(--turuncu));box-shadow:0 0 80px 20px rgba(255,216,77,.45);transform:translate(-50%,-50%) scale(0);will-change:transform}
+
+/* 4 · Lig (yatay) */
+#lig .sabit{display:flex;flex-direction:column;justify-content:center}
+#lig .bas-blok{padding:80px clamp(16px,4vw,64px) 0}
+.ray{display:flex;gap:clamp(14px,2vw,26px);padding:36px clamp(16px,4vw,64px) 40px;will-change:transform;width:max-content}
+.lk{width:clamp(220px,26vw,330px);aspect-ratio:3/4;border-radius:28px;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;flex:0 0 auto;will-change:transform;
+  background:radial-gradient(120% 70% at 50% 28%,color-mix(in srgb,var(--c) 42%,transparent),transparent 70%),linear-gradient(180deg,#2A2366,#1B1648);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 30px 60px -30px rgba(0,0,0,.6)}
+.lk .no{position:absolute;top:18px;left:22px;font:800 15px/1 var(--govde);color:rgba(255,255,255,.45)}
+.lk .amb-k{position:absolute;left:50%;top:40%;width:62%;transform:translate(-50%,-50%);filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.lk .amb-k svg{width:100%;height:auto;display:block}
+.lk b{font:800 clamp(30px,3.4vw,46px)/1 var(--bas);letter-spacing:-.03em;color:var(--c)}
+.lk span{font-weight:700;font-size:14px;color:#CFC8F7;margin-top:6px}
+
+/* 5 · Sınavlar */
+#sinav .ic{flex-direction:column;text-align:center}
+.cipler{position:relative;width:min(1000px,100%);height:min(46vh,380px);margin-top:28px;perspective:900px}
+.cip{position:absolute;left:0;top:0;background:#fff;color:var(--gece);font:800 clamp(13px,1.5vw,18px)/1 var(--bas);padding:10px 14px;border-radius:12px;white-space:nowrap;box-shadow:0 6px 0 rgba(0,0,0,.25);will-change:transform,opacity}
+.cip.mor{background:var(--mor);color:#fff}.cip.tur{background:var(--turuncu)}.cip.sar{background:var(--sari)}
+
+/* Son */
+.son-cagri{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:100px 20px 60px;overflow:hidden}
+.kayan{position:absolute;left:0;right:0;top:12%;white-space:nowrap;font:800 clamp(60px,11vw,150px)/1 var(--bas);color:rgba(255,255,255,.05);letter-spacing:-.04em;will-change:transform}
+.kayan.iki{top:auto;bottom:10%}
+.dugmeler{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.dug{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border-radius:16px;font:800 17px/1 var(--govde);text-decoration:none}
+.dug-ana{background:var(--turuncu);color:var(--gece);box-shadow:0 5px 0 var(--turuncu2)}
+.dug-cizgi{border:2px solid rgba(255,255,255,.35);color:#fff}
+.kucuk{color:#9C94C9;font-size:13px;max-width:42em;margin:44px auto 0}
+
+@media (max-width:820px){
+  #acilis .ic{flex-direction:column;justify-content:flex-start;gap:18px;padding-top:84px;text-align:left;align-items:stretch}
+  #acilis h1{font-size:clamp(40px,11vw,64px)}
+  .adimlar{display:none}
+  .sahnelik{align-self:center}
+  .tel{width:min(56vw,250px)}
+  #arena .ic{flex-direction:column;gap:18px;align-items:stretch}
+  .izgara{width:min(300px,72vw);align-self:center}
+  .sayaclar{margin-top:12px}
+  .arena-d{gap:6px}
+  .pipler{max-width:140px;gap:3px}.pipler i{width:11px;border-radius:4px}
+  .siklar li{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){.kaydir i{animation:none}.siklar li,.pipler i{transition:none}}
+</style>
+</head><body>
+<div class="cizgi" aria-hidden="true"></div>
+<header class="ust"><a class="marka" href="./"><img src="ikon-192.png" alt="" width="34" height="34">hadi bil</a><a class="indir" href="indir.html?k=site_deneyim">İndir</a></header>
+<main>
+
+<section class="sahne" id="acilis" data-boy="460" aria-labelledby="ac-bas">
+<div class="sabit">
+  <div class="kure a" aria-hidden="true"></div><div class="kure b" aria-hidden="true"></div>
+  <div class="ic">
+    <div class="anlat">
+      <h1 id="ac-bas"><span class="satir"><span>Bugün kimi</span></span><span class="satir"><span class="vurgu">geçiyoruz?</span></span></h1>
+      <p class="alt satir"><span>65.000’den fazla soru, bire bir düello, her akşam 100 kişilik Arena.</span></p>
+      <ol class="adimlar" aria-label="Uygulamanın içinden">
+        <li><i>01</i><div><b>Ana sayfa</b><br><span>Günlük görevler, seri ve bugünkü Arena</span></div></li>
+        <li><i>02</i><div><b>Düello</b><br><span>Rastgele rakip ya da arkadaşınla</span></div></li>
+        <li><i>03</i><div><b>Soru</b><br><span>İki oyuncu, aynı soru, 20 saniye</span></div></li>
+        <li><i>04</i><div><b>Akşam Arenası</b><br><span>100 kişi, 50 soru, tek yanlışta elenme</span></div></li>
+        <li><i>05</i><div><b>Kendi başına çalış</b><br><span>Konu ve sınav seç, deneme çöz</span></div></li>
+      </ol>
+    </div>
+    <div class="sahnelik" aria-hidden="true"><div class="tel"><div class="ekran">
+      <img src="ekran-1.webp" alt="" width="520" height="1013" fetchpriority="high"><img src="ekran-2.webp" alt="" width="520" height="1013" loading="lazy"><img src="ekran-3.webp" alt="" width="520" height="1013" loading="lazy"><img src="ekran-5.webp" alt="" width="520" height="1013" loading="lazy"><img src="ekran-6.webp" alt="" width="520" height="1013" loading="lazy">
+      <div class="parilti"></div>
+    </div></div></div>
+  </div>
+  <div class="kaydir" aria-hidden="true">Kaydır<i></i></div>
+</div></section>
+
+<section class="sahne" id="soru" data-boy="340" aria-label="Bir soru, yirmi saniye">
+<div class="sabit"><div class="ic"><div class="kart">
+  <div class="ust-sira" aria-hidden="true"><span class="kat">BİLİM · GÜNÜN SORUSU</span><div class="halka"><svg viewBox="0 0 54 54"><circle class="z" cx="27" cy="27" r="24"/><circle class="d" cx="27" cy="27" r="24"/></svg><b class="sn">20</b></div></div>
+  <p class="metin">Halley kuyruklu yıldızı Dünya’dan yaklaşık kaç yılda bir görülür?</p>
+  <ol class="siklar" aria-label="Şıklar"><li><b>A</b>50</li><li class="d"><b>B</b>76</li><li><b>C</b>100</li><li><b>D</b>120</li></ol>
+  <div class="puan" aria-hidden="true">+20</div>
+</div></div>
+<div class="perde"><div><p class="etiket">Hadi Bil’de</p><div class="sayi">0</div><p class="alt" style="margin:14px auto 0">soru var ve her birinin açıklaması var. Bilmediğini öğren, bildiğinle yarış.</p></div></div>
+</div></section>
+
+<section class="sahne" id="duello" data-boy="280" aria-labelledby="d-bas">
+<div class="sabit"><div class="ic">
+  <div><p class="etiket">Bire bir düello</p><h2 id="d-bas"><span class="satir"><span>Aynı 10 soru.</span></span><span class="satir"><span>Hızlı olan kazanır.</span></span></h2></div>
+  <div class="arena-d">
+    <div class="oyuncu" data-y="-1"><div class="av" style="background:var(--sari)">S</div><div class="ad">sen</div><div class="skor">0</div><div class="pipler"></div></div>
+    <div class="vs" aria-hidden="true">VS</div>
+    <div class="oyuncu" data-y="1"><div class="av" style="background:var(--mor2)">R</div><div class="ad">rakibin</div><div class="skor">0</div><div class="pipler"></div></div>
+  </div>
+  <p class="duello-son">8 doğruya 8 doğru. Ama sen <em>2,4 saniye</em> daha hızlıydın.</p>
+</div></div></section>
+
+<section class="sahne" id="arena" data-boy="360" aria-labelledby="a-bas">
+<div class="sabit"><div class="ic">
+  <div class="sol">
+    <div class="saat">Her akşam <b>20:00</b></div>
+    <h2 id="a-bas"><span class="satir"><span>100 kişi başlar.</span></span><span class="satir"><span>Biri kalır.</span></span></h2>
+    <p class="alt">Akşam Arenası’nda herkese aynı 50 soru gelir, kolaydan zora. Tek yanlışta elenirsin.</p>
+    <div class="sayaclar"><div><span class="soru-no">1</span><small>. soru</small></div><div><span class="kalan">100</span><small>oyuncu kaldı</small></div></div>
+    <p class="kazan">Son kalan sensin.</p>
+  </div>
+  <div class="izgara" aria-hidden="true"><div class="gunes"></div></div>
+</div></div></section>
+
+<section class="sahne" id="lig" data-boy="380" aria-labelledby="l-bas">
+<div class="sabit">
+  <div class="bas-blok"><p class="etiket">Haftalık lig</p><h2 id="l-bas">Bakır’dan Efsane’ye.</h2><p class="alt">Puan satın alınamaz. Sıralamada yalnızca maçlarda kazandığın puan sayılır.</p></div>
+  <div class="ray" aria-label="Ligler"></div>
+</div></section>
+
+<section class="sahne" id="sinav" data-boy="240" aria-labelledby="s-bas">
+<div class="sabit"><div class="ic">
+  <p class="etiket">Sınavlar</p>
+  <h2 id="s-bas"><span class="satir"><span>35’ten fazla sınav.</span></span><span class="satir"><span>Tek uygulama.</span></span></h2>
+  <p class="alt" style="margin-left:auto;margin-right:auto">Süreli deneme çöz, yanlışların ayrı listede birikir, aynı sınava çalışanla düello yap.</p>
+  <div class="cipler" aria-hidden="true"></div>
+</div></div></section>
+
+<section class="son-cagri" id="son" aria-labelledby="son-bas">
+  <div class="kayan" aria-hidden="true">KPSS · LGS · YKS · ÖABT · AGS · ALES · DGS · TUS · KPSS · LGS · YKS · ÖABT · AGS · ALES · DGS · TUS ·</div>
+  <div class="kayan iki" aria-hidden="true">Düello · Arena · Lig · Özel oda · Canlı yarış · Düello · Arena · Lig · Özel oda · Canlı yarış ·</div>
+  <div style="position:relative">
+    <h2 id="son-bas">Rakibin hazır. Sen?</h2>
+    <p class="alt" style="margin:16px auto 0">Ücretsiz. Android, iPhone ve web.</p>
+    <div class="dugmeler"><a class="dug dug-ana" href="indir.html?k=site_deneyim">Hadi Bil’i indir</a><a class="dug dug-cizgi" href="oyna/">Webden oyna</a></div>
+    <p class="kucuk">Hadi Bil bağımsız bir uygulamadır; ÖSYM, MEB ya da başka bir resmî kurumla bağlantısı yoktur. Sorular sınav formatında özgün olarak hazırlanmıştır.</p>
+  </div>
+</section>
+</main>
+
+<script>
+/* Kaydırmaya bağlı sahneler. Kütüphane yok: her sahnenin ilerlemesi (0–1) kaydırmadan hesaplanır ve yumuşatılarak
+   (lerp) çizilir; kaydırma doğal kalır, animasyon "yağ gibi" akar. Hareket azaltma açıksa her sahne son hâlinde durur. */
+(function () {
+  var AZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cl = function (x, a, b) { return x < a ? a : x > b ? b : x; };
+  var ar = function (p, a, b) { return cl((p - a) / (b - a), 0, 1); };
+  var eo = function (t) { return 1 - Math.pow(1 - t, 3); };            // easeOutCubic
+  var eio = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var ebk = function (t) { var c = 1.7, c3 = c + 1; return 1 + c3 * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };  // easeOutBack
+  var mix = function (a, b, t) { return a + (b - a) * t; };
+  var nf = function (n) { return Math.round(n).toLocaleString('tr-TR'); };
+  var $ = function (s, k) { return (k || document).querySelector(s); }, $$ = function (s, k) { return [].slice.call((k || document).querySelectorAll(s)); };
+  var mobil = function () { return innerWidth <= 820; };
+  var sah = $$('.sahne');
+  sah.forEach(function (s) { s.style.height = AZ ? 'auto' : s.dataset.boy + 'vh'; if (AZ) s.firstElementChild.style.position = 'relative'; });
+  // satır açılışları: [eleman, başlangıç, bitiş] ilgili sahnenin ilerlemesine göre
+  function satirlar(kok, a, b, p) { $$('.satir>span', kok).forEach(function (s, i) { var t = eo(ar(p, a + i * .04, b + i * .04)); s.style.transform = 'translateY(' + (1 - t) * 105 + '%)'; }); }
+
+  // 0 · Açılış
+  var A0 = $('#acilis'), tel = $('.tel', A0), imgs = $$('.ekran img', A0), adim = $$('.adimlar li', A0), par = $('.parilti', A0), kA = $('.kure.a', A0), kB = $('.kure.b', A0), kd = $('.kaydir', A0);
+  function acilis(p, ilk) {
+    var d = eio(ar(p, 0, .18));                     // telefon düzleşir
+    var rx = mix(14, 0, d), ry = mix(-28, 0, d), rz = mix(6, 0, d), sc = mix(.92, 1.06, d);
+    var pos = ar(p, .16, .94) * (imgs.length - 1);  // 0..4 ekran
+    var sal = Math.sin(pos * Math.PI) * 4;          // ekran geçerken hafif sallanma
+    tel.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + (ry + sal) + 'deg) rotateZ(' + rz + 'deg) scale(' + sc + ') translateY(' + mix(0, -10, d) + 'px)';
+    imgs.forEach(function (im, i) { var o = i - pos; var t = cl(o, -1, 1); im.style.transform = 'translateY(' + t * 100 + '%) scale(' + (1 - Math.abs(t) * .08) + ')'; im.style.filter = 'brightness(' + (1 - Math.abs(t) * .35) + ')'; });
+    var akt = Math.round(pos); adim.forEach(function (li, i) { li.classList.toggle('on', i === akt); });
+    par.style.transform = 'translateX(' + mix(-60, 60, (pos % 1)) + '%)';
+    kA.style.transform = 'translate(' + p * 10 + 'vmax,' + p * 14 + 'vmax)'; kB.style.transform = 'translate(' + -p * 8 + 'vmax,' + -p * 10 + 'vmax)';
+    kd.style.opacity = 1 - ar(p, 0, .06);
+  }
+
+  // 1 · Soru
+  var S = $('#soru'), metin = $('.metin', S);
+  metin.setAttribute('aria-label', metin.textContent);
+  metin.innerHTML = metin.textContent.split(' ').map(function (k) { return '<span class="k" aria-hidden="true">' + k + '</span>'; }).join(' ');
+  var kel = $$('.k', S), sik = $$('.siklar li', S), sn = $('.sn', S), hal = $('.halka', S), puan = $('.puan', S), perde = $('.perde', S), sayi = $('.perde .sayi', S), dogruLi = $('.siklar li.d', S);
+  var KIV = []; for (var i = 0; i < 16; i++) { var k = document.createElement('span'); k.className = 'kivilcim'; k.style.background = ['#FFD84D', '#FF8A3D', '#3DDC97', '#A897FF'][i % 4]; dogruLi.appendChild(k); KIV.push([Math.cos(i / 16 * 6.283), Math.sin(i / 16 * 6.283), 60 + (i * 37) % 70, k]); }
+  function soru(p) {
+    kel.forEach(function (k, i) { var t = eo(ar(p, .02 + i * .012, .1 + i * .012)); k.style.opacity = .08 + t * .92; k.style.transform = 'translateY(' + (1 - t) * 24 + 'px) rotate(' + (1 - t) * 4 + 'deg)'; });
+    sik.forEach(function (li, i) { var t = ebk(ar(p, .2 + i * .035, .3 + i * .035)); li.style.opacity = cl(t * 1.4, 0, 1); li.style.transform = 'rotateX(' + (1 - t) * -80 + 'deg) translateY(' + (1 - t) * 30 + 'px)'; });
+    var su = ar(p, .34, .6); hal.style.setProperty('--o', su * 151 * .65); sn.textContent = Math.max(7, Math.ceil(20 - su * 13));
+    var c = p > .62; sik.forEach(function (li) { var d = li.classList.contains('d'); li.classList.toggle('dogru', c && d); if (c && !d) li.style.opacity = mix(1, .25, ar(p, .62, .66)); });
+    var bt = ar(p, .62, .72); KIV.forEach(function (v) { var r = eo(bt) * v[2]; v[3].style.opacity = bt > 0 && bt < 1 ? 1 - bt : 0; v[3].style.transform = 'translate(' + (v[0] * r - 5) + 'px,' + (v[1] * r - 5) + 'px) rotate(' + bt * 360 + 'deg)'; });
+    var pp = ar(p, .62, .7), pc = ar(p, .74, .8); puan.style.opacity = pp * (1 - pc); puan.style.transform = 'translateY(' + (1 - ebk(pp)) * 40 + 'px) rotate(-8deg) scale(' + mix(.6, 1, ebk(pp)) + ')';
+    var pr = eio(ar(p, .78, .9)); perde.style.clipPath = 'circle(' + pr * 150 + '% at 50% 60%)'; perde.style.visibility = pr > 0 ? 'visible' : 'hidden';
+    sayi.textContent = nf(69948 * eo(ar(p, .84, .98)));
+  }
+
+  // 2 · Düello
+  var D = $('#duello'), oy = $$('.oyuncu', D), pip = $$('.pipler', D), skor = $$('.skor', D), dSon = $('.duello-son', D), vs = $('.vs', D);
+  var DS = [['d', 'd', 'y', 'd', 'd', 'd', 'y', 'd', 'd', 'd'], ['d', 'y', 'd', 'd', 'd', 'y', 'd', 'd', 'd', 'd']];
+  var PU = [[18, 17, 0, 19, 16, 18, 0, 17, 19, 18], [15, 0, 14, 16, 15, 0, 16, 14, 15, 13]];
+  pip.forEach(function (el) { el.innerHTML = new Array(11).join('<i></i>'); });
+  function duello(p) {
+    satirlar(D, 0, .12, p);
+    var g = eo(ar(p, .06, .24)); oy.forEach(function (o) { o.style.transform = 'translateX(' + (1 - g) * +o.dataset.y * 50 + 'vw) rotate(' + (1 - g) * +o.dataset.y * 10 + 'deg)'; });
+    vs.style.transform = 'scale(' + ebk(ar(p, .2, .3)) + ')';
+    var q = ar(p, .26, .84) * 10, n = Math.floor(q + 1e-6), fr = q - n;
+    [0, 1].forEach(function (o) {
+      var t = 0; $$('i', pip[o]).forEach(function (el, k) { el.className = k < n ? DS[o][k] : ''; if (k < n) t += PU[o][k]; });
+      if (n < 10) t += PU[o][n] * eo(fr) * (DS[o][n] === 'd' ? 1 : 0);
+      skor[o].textContent = Math.round(t);
+    });
+    var b = ar(p, .86, .94); dSon.style.opacity = b; dSon.style.transform = 'translateY(' + (1 - eo(b)) * 20 + 'px)';
+  }
+
+  // 3 · Arena: 100 nokta; elenenler düşerek söner, son kalan güneşe dönüşür
+  var AR = $('#arena'), iz = $('.izgara', AR), gun = $('.gunes', AR), qNo = $('.soru-no', AR), kal = $('.kalan', AR), kaz = $('.kazan', AR);
+  var nok = [], sira = [], h = 7;
+  for (i = 0; i < 100; i++) { var e = document.createElement('i'); e.style.left = (i % 10) * 10.3 + '%'; e.style.top = Math.floor(i / 10) * 10.3 + '%'; iz.appendChild(e); nok.push(e); sira.push(i); }
+  for (i = 99; i > 0; i--) { h = (h * 1103515245 + 12345) % 2147483648; var j = h % (i + 1); var tt = sira[i]; sira[i] = sira[j]; sira[j] = tt; }
+  var son = sira[99], sx = (son % 10) * 10.3 + 3.6, sy = Math.floor(son / 10) * 10.3 + 3.6;
+  function arena(p) {
+    satirlar(AR, 0, .1, p);
+    var q = ar(p, .08, .78), adet = 99 * Math.pow(q, 1.15);
+    for (var k = 0; k < 99; k++) {
+      var el = nok[sira[k]], t = cl(adet - k, 0, 1);      // 0: ayakta, 1: elendi
+      el.style.opacity = 1 - t * .9; el.style.background = t > 0 ? '#FF5A5F' : '';
+      el.style.transform = 'translateY(' + eo(t) * 26 + 'px) scale(' + (1 - eo(t) * .7) + ')';
+    }
+    var g = ar(p, .8, .92), last = nok[son];
+    last.style.background = q >= 1 ? 'var(--sari)' : ''; last.style.opacity = 1 - g;
+    gun.style.left = mix(sx, 50, eio(g)) + '%'; gun.style.top = mix(sy, 50, eio(g)) + '%';
+    gun.style.transform = 'translate(-50%,-50%) scale(' + (g > 0 ? mix(.26, 1, ebk(g)) : 0) + ')';
+    qNo.textContent = Math.max(1, Math.ceil(q * 50)); kal.textContent = 100 - Math.round(Math.min(99, adet));
+    kaz.style.opacity = ar(p, .86, .93); kaz.style.transform = 'translateY(' + (1 - eo(ar(p, .86, .93))) * 16 + 'px)';
+  }
+
+  // 4 · Lig: yatay ray
+  var L = $('#lig'), ray = $('.ray', L);
+  var LIG = [['Bakır', '#C98A5A', 'Herkes buradan başlar'], ['Bronz', '#DDA06B', 'İlk terfi'], ['Gümüş', '#C8CFDB', 'Isınma bitti'], ['Altın', '#F4C93A', 'Odanın yarısı geride'], ['Zümrüt', '#38D39A', 'Ciddi rakipler'], ['Yakut', '#F0577E', 'Her puan önemli'], ['Elmas', '#7FDBFF', 'Zirveye bir adım'], ['Efsane', '#B08CFF', 'Haftanın en iyileri']];
+  var AMB = {"bakir": "<svg viewBox=\"0 0 100 100\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" class=\"amb\"><defs><linearGradient id=\"am-bakir-rim\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFC9A3\"></stop><stop offset=\"0.42\" stop-color=\"#C46A3C\"></stop><stop offset=\"0.55\" stop-color=\"#E8956A\"></stop><stop offset=\"1\" stop-color=\"#6E3218\"></stop></linearGradient><radialGradient id=\"am-bakir-face\" cx=\"0.4\" cy=\"0.3\" r=\"0.85\"><stop offset=\"0\" stop-color=\"#D9804F\"></stop><stop offset=\"1\" stop-color=\"#7A3A1C\"></stop></radialGradient><clipPath id=\"am-bakir-clip\"><path d=\"M50 6 L86 18 V48 C86 72 70 87 50 96 C30 87 14 72 14 48 V18 Z\"></path></clipPath></defs><path d=\"M22 70 L9 85 L22 86 L26 97 L38 80 Z\" fill=\"#8C3B1A\"></path><path d=\"M78 70 L91 85 L78 86 L74 97 L62 80 Z\" fill=\"#8C3B1A\"></path><path d=\"M50 6 L86 18 V48 C86 72 70 87 50 96 C30 87 14 72 14 48 V18 Z\" fill=\"url(#am-bakir-rim)\"></path><path d=\"M50 15 L78 24.5 V48 C78 67 66 79 50 86.5 C34 79 22 67 22 48 V24.5 Z\" fill=\"url(#am-bakir-face)\"></path><path d=\"M36 58.2 L50 50.2 L64 58.2\" stroke=\"#4A1E0C\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M36 57 L50 49 L64 57\" stroke=\"#FFD9BF\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"27\" cy=\"27\" r=\"1.8\" fill=\"#FFC9A3\"></circle><circle cx=\"73\" cy=\"27\" r=\"1.8\" fill=\"#FFC9A3\"></circle><path d=\"M22 24.5 L50 15 L78 24.5 V34 Q50 26 22 34 Z\" fill=\"#FFFFFF\" opacity=\"0.2\"></path><path d=\"M50 6 L86 18\" stroke=\"#FFFFFF\" stroke-opacity=\"0.55\" stroke-width=\"1.4\" fill=\"none\"></path></svg>", "bronz": "<svg viewBox=\"0 0 100 100\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" class=\"amb\"><defs><linearGradient id=\"am-bronz-rim\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F5D9A8\"></stop><stop offset=\"0.42\" stop-color=\"#A9773F\"></stop><stop offset=\"0.55\" stop-color=\"#CFA068\"></stop><stop offset=\"1\" stop-color=\"#553617\"></stop></linearGradient><radialGradient id=\"am-bronz-face\" cx=\"0.4\" cy=\"0.3\" r=\"0.85\"><stop offset=\"0\" stop-color=\"#C29256\"></stop><stop offset=\"1\" stop-color=\"#6B4520\"></stop></radialGradient><clipPath id=\"am-bronz-clip\"><path d=\"M50 6 L86 18 V48 C86 72 70 87 50 96 C30 87 14 72 14 48 V18 Z\"></path></clipPath></defs><path d=\"M22 70 L9 85 L22 86 L26 97 L38 80 Z\" fill=\"#6B4520\"></path><path d=\"M78 70 L91 85 L78 86 L74 97 L62 80 Z\" fill=\"#6B4520\"></path><path d=\"M50 6 L86 18 V48 C86 72 70 87 50 96 C30 87 14 72 14 48 V18 Z\" fill=\"url(#am-bronz-rim)\"></path><path d=\"M50 15 L78 24.5 V48 C78 67 66 79 50 86.5 C34 79 22 67 22 48 V24.5 Z\" fill=\"url(#am-bronz-face)\"></path><path d=\"M36 52.2 L50 44.2 L64 52.2 M36 64.2 L50 56.2 L64 64.2\" stroke=\"#3E260E\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M36 51 L50 43 L64 51 M36 63 L50 55 L64 63\" stroke=\"#FFE9C4\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"27\" cy=\"27\" r=\"1.8\" fill=\"#F5D9A8\"></circle><circle cx=\"73\" cy=\"27\" r=\"1.8\" fill=\"#F5D9A8\"></circle><path d=\"M22 24.5 L50 15 L78 24.5 V34 Q50 26 22 34 Z\" fill=\"#FFFFFF\" opacity=\"0.2\"></path><path d=\"M50 6 L86 18\" stroke=\"#FFFFFF\" stroke-opacity=\"0.55\" stroke-width=\"1.4\" fill=\"none\"></path></svg>", "gumus": "<svg viewBox=\"0 0 100 100\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" class=\"amb\"><defs><linearGradient id=\"am-gumus-rim\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFFFFF\"></stop><stop offset=\"0.42\" stop-color=\"#B8BFCA\"></stop><stop offset=\"0.55\" stop-color=\"#E3E7EE\"></stop><stop offset=\"1\" stop-color=\"#6E7684\"></stop></linearGradient><radialGradient id=\"am-gumus-face\" cx=\"0.4\" cy=\"0.3\" r=\"0.85\"><stop offset=\"0\" stop-color=\"#C9D0DA\"></stop><stop offset=\"1\" stop-color=\"#6E7786\"></stop></radialGradient><clipPath id=\"am-gumus-clip\"><path d=\"M50 6 L86 18 V48 C86 72 70 87 50 96 C30 87 14 72 14 48 V18 Z\"></path></clipPath></defs><path d=\"M22 70 L9 85 L22 86 L26 97 L38 80 Z\" fill=\"#3E5F94\"></path><path d=\"M78 70 L91 85 L78 86 L74 97 L62 80 Z\" fill=\"#3E5F94\"></path><path d=\"M50 6 L86 18 V48 C86 72 70 87 50 96 C30 87 14 72 14 48 V18 Z\" fill=\"url(#am-gumus-rim)\"></path><path d=\"M50 15 L78 24.5 V48 C78 67 66 79 50 86.5 C34 79 22 67 22 48 V24.5 Z\" fill=\"url(#am-gumus-face)\"></path><path d=\"M36 46.2 L50 38.2 L64 46.2 M36 57.2 L50 49.2 L64 57.2 M36 68.2 L50 60.2 L64 68.2\" stroke=\"#4A5260\" stroke-width=\"5.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M36 45 L50 37 L64 45 M36 56 L50 48 L64 56 M36 67 L50 59 L64 67\" stroke=\"#FFFFFF\" stroke-width=\"4.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"27\" cy=\"27\" r=\"1.8\" fill=\"#FFFFFF\"></circle><circle cx=\"73\" cy=\"27\" r=\"1.8\" fill=\"#FFFFFF\"></circle><path d=\"M22 24.5 L50 15 L78 24.5 V34 Q50 26 22 34 Z\" fill=\"#FFFFFF\" opacity=\"0.28\"></path><path d=\"M50 6 L86 18\" stroke=\"#FFFFFF\" stroke-opacity=\"0.8\" stroke-width=\"1.4\" fill=\"none\"></path></svg>", "altin": "<svg viewBox=\"0 0 100 100\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" class=\"amb\"><defs><linearGradient id=\"am-altin-rim\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFF6C2\"></stop><stop offset=\"0.42\" stop-color=\"#F2B01E\"></stop><stop offset=\"0.55\" stop-color=\"#FFD966\"></stop><stop offset=\"1\" stop-color=\"#9A5E00\"></stop></linearGradient><radialGradient id=\"am-altin-face\" cx=\"0.4\" cy=\"0.3\" r=\"0.85\"><stop offset=\"0\" stop-color=\"#E9A21A\"></stop><stop offset=\"1\" stop-color=\"#8F5600\"></stop></radialGradient><linearGradient id=\"am-altin-star\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFFBE0\"></stop><stop offset=\"1\" stop-color=\"#FFD24A\"></stop></linearGradient><clipPath id=\"am-altin-clip\"><path d=\"M50 6 L86 18 V48 C86 72 70 87 50 96 C30 87 14 72 14 48 V18 Z\"></path></clipPath></defs><path d=\"M22 70 L9 85 L22 86 L26 97 L38 80 Z\" fill=\"#C2273A\"></path><path d=\"M78 70 L91 85 L78 86 L74 97 L62 80 Z\" fill=\"#C2273A\"></path><path d=\"M50 6 L86 18 V48 C86 72 70 87 50 96 C30 87 14 72 14 48 V18 Z\" fill=\"url(#am-altin-rim)\"></path><path d=\"M50 15 L78 24.5 V48 C78 67 66 79 50 86.5 C34 79 22 67 22 48 V24.5 Z\" fill=\"url(#am-altin-face)\"></path><polygon points=\"50,37.4 54.1,47.7 65.2,48.5 56.7,55.6 59.4,66.3 50,60.4 40.6,66.3 43.3,55.6 34.8,48.5 45.9,47.7\" fill=\"#6B3E00\" opacity=\"0.55\"></polygon><polygon points=\"50,36 54.1,46.3 65.2,47.1 56.7,54.2 59.4,64.9 50,59 40.6,64.9 43.3,54.2 34.8,47.1 45.9,46.3\" fill=\"url(#am-altin-star)\" stroke=\"#8A5300\" stroke-width=\"0.8\" stroke-linejoin=\"round\"></polygon><circle cx=\"27\" cy=\"27\" r=\"1.8\" fill=\"#FFF6C2\"></circle><circle cx=\"73\" cy=\"27\" r=\"1.8\" fill=\"#FFF6C2\"></circle><path d=\"M22 24.5 L50 15 L78 24.5 V34 Q50 26 22 34 Z\" fill=\"#FFFFFF\" opacity=\"0.22\"></path><path d=\"M50 6 L86 18\" stroke=\"#FFFFFF\" stroke-opacity=\"0.7\" stroke-width=\"1.4\" fill=\"none\"></path></svg>", "zumrut": "<svg viewBox=\"0 0 100 100\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" class=\"amb\"><defs><linearGradient id=\"am-zumrut-frame\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFF3B0\"></stop><stop offset=\"0.5\" stop-color=\"#E0A825\"></stop><stop offset=\"1\" stop-color=\"#8F5A00\"></stop></linearGradient><radialGradient id=\"am-zumrut-table\" cx=\"0.4\" cy=\"0.35\" r=\"0.8\"><stop offset=\"0\" stop-color=\"#A8F7CF\"></stop><stop offset=\"1\" stop-color=\"#21A562\"></stop></radialGradient><clipPath id=\"am-zumrut-clip\"><path d=\"M28 6 H72 L94 28 V72 L72 94 H28 L6 72 V28 Z\"></path></clipPath></defs><path d=\"M28 6 H72 L94 28 V72 L72 94 H28 L6 72 V28 Z\" fill=\"url(#am-zumrut-frame)\"></path><path d=\"M31 12 H69 L88 31 V69 L69 88 H31 L12 69 V31 Z\" fill=\"#0B6A3D\"></path><path d=\"M36 20 H64 L80 36 V64 L64 80 H36 L20 64 V36 Z\" fill=\"#17955A\"></path><path d=\"M41 28 H59 L72 41 V59 L59 72 H41 L28 59 V41 Z\" fill=\"url(#am-zumrut-table)\"></path><path d=\"M31 12 L36 20 L41 28 M69 12 L64 20 L59 28 M88 31 L80 36 L72 41 M88 69 L80 64 L72 59 M69 88 L64 80 L59 72 M31 88 L36 80 L41 72 M12 69 L20 64 L28 59 M12 31 L20 36 L28 41\" stroke=\"#0A5432\" stroke-width=\"1\" fill=\"none\"></path><path d=\"M31 12 H69 L64 20 H36 Z\" fill=\"#FFFFFF\" opacity=\"0.28\"></path><path d=\"M12 31 L20 36 V64 L12 69 Z\" fill=\"#FFFFFF\" opacity=\"0.14\"></path><path d=\"M41 28 H59 L52 36 H44 Z\" fill=\"#FFFFFF\" opacity=\"0.35\"></path><path d=\"M72 14 L74 21 L81 23 L74 25 L72 32 L70 25 L63 23 L70 21 Z\" fill=\"#FFFFFF\"></path></svg>", "yakut": "<svg viewBox=\"0 0 100 100\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" class=\"amb\"><defs><linearGradient id=\"am-yakut-frame\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFFFFF\"></stop><stop offset=\"0.5\" stop-color=\"#C3CAD6\"></stop><stop offset=\"1\" stop-color=\"#6E7684\"></stop></linearGradient><radialGradient id=\"am-yakut-table\" cx=\"0.4\" cy=\"0.35\" r=\"0.8\"><stop offset=\"0\" stop-color=\"#FFB3C1\"></stop><stop offset=\"1\" stop-color=\"#D81E46\"></stop></radialGradient><clipPath id=\"am-yakut-clip\"><path d=\"M50 2 L92 26 V74 L50 98 L8 74 V26 Z\"></path></clipPath></defs><path d=\"M50 2 L92 26 V74 L50 98 L8 74 V26 Z\" fill=\"url(#am-yakut-frame)\"></path><path d=\"M50 10 L84 30 V70 L50 90 L16 70 V30 Z\" fill=\"#7C0A24\"></path><path d=\"M50 22 L74 36 V64 L50 78 L26 64 V36 Z\" fill=\"url(#am-yakut-table)\"></path><path d=\"M50 10 L50 22 M84 30 L74 36 M84 70 L74 64 M50 90 L50 78 M16 70 L26 64 M16 30 L26 36\" stroke=\"#5E0719\" stroke-width=\"1.2\"></path><path d=\"M50 22 L50 50 M74 36 L50 50 M74 64 L50 50 M50 78 L50 50 M26 64 L50 50 M26 36 L50 50\" stroke=\"#FFFFFF\" stroke-opacity=\"0.28\" stroke-width=\"1\"></path><path d=\"M50 10 L84 30 L74 36 L50 22 Z\" fill=\"#FFFFFF\" opacity=\"0.22\"></path><path d=\"M16 30 L50 10 L50 22 L26 36 Z\" fill=\"#FFFFFF\" opacity=\"0.38\"></path><path d=\"M26 36 L50 22 L50 50 Z\" fill=\"#FFFFFF\" opacity=\"0.18\"></path><path d=\"M74 60 L76 67 L83 69 L76 71 L74 78 L72 71 L65 69 L72 67 Z\" fill=\"#FFFFFF\"></path></svg>", "elmas": "<svg viewBox=\"0 0 100 100\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" class=\"amb\"><defs><radialGradient id=\"am-elmas-ring\" cx=\"0.35\" cy=\"0.3\" r=\"0.9\"><stop offset=\"0\" stop-color=\"#FFFFFF\"></stop><stop offset=\"1\" stop-color=\"#8E9AAE\"></stop></radialGradient><radialGradient id=\"am-elmas-bg\" cx=\"0.5\" cy=\"0.4\" r=\"0.7\"><stop offset=\"0\" stop-color=\"#2D5A8C\"></stop><stop offset=\"1\" stop-color=\"#132C4E\"></stop></radialGradient><linearGradient id=\"am-elmas-crown\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFFFFF\"></stop><stop offset=\"1\" stop-color=\"#A6E3FA\"></stop></linearGradient><clipPath id=\"am-elmas-clip\"><circle cx=\"50\" cy=\"50\" r=\"46\"></circle></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"46\" fill=\"url(#am-elmas-ring)\"></circle><circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"url(#am-elmas-bg)\"></circle><path d=\"M30 30 H70 L84 44 H16 Z\" fill=\"url(#am-elmas-crown)\"></path><path d=\"M30 30 L16 44 H38 Z\" fill=\"#DDF6FF\"></path><path d=\"M70 30 L84 44 H62 Z\" fill=\"#9FDDF6\"></path><path d=\"M16 44 H38 L50 86 Z\" fill=\"#BDEBFB\"></path><path d=\"M38 44 H50 V86 Z\" fill=\"#7FD3F5\"></path><path d=\"M50 44 H62 L50 86 Z\" fill=\"#A6E3FA\"></path><path d=\"M62 44 H84 L50 86 Z\" fill=\"#4FB2E0\"></path><path d=\"M30 30 L38 44 M50 30 L44 44 M50 30 L56 44 M70 30 L62 44 M16 44 H84\" stroke=\"#3E95C8\" stroke-width=\"1\" fill=\"none\"></path><path d=\"M30 30 H70 L84 44 L50 86 L16 44 Z\" fill=\"none\" stroke=\"#2A7FB8\" stroke-width=\"1.2\" stroke-linejoin=\"round\"></path><path d=\"M33 31 H48 L42 40 H24 Z\" fill=\"#FFFFFF\" opacity=\"0.6\"></path><path d=\"M76 16 L78 23 L85 25 L78 27 L76 34 L74 27 L67 25 L74 23 Z\" fill=\"#FFFFFF\"></path><path d=\"M24 62 L25.2 66 L29 67 L25.2 68 L24 72 L22.8 68 L19 67 L22.8 66 Z\" fill=\"#FFFFFF\" opacity=\"0.85\"></path></svg>", "efsane": "<svg viewBox=\"0 0 100 100\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" class=\"amb\"><defs><linearGradient id=\"am-efsane-gold\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFF6C2\"></stop><stop offset=\"0.5\" stop-color=\"#F2B01E\"></stop><stop offset=\"1\" stop-color=\"#9A5E00\"></stop></linearGradient><radialGradient id=\"am-efsane-core\" cx=\"0.4\" cy=\"0.35\" r=\"0.8\"><stop offset=\"0\" stop-color=\"#A994FF\"></stop><stop offset=\"1\" stop-color=\"#3415C9\"></stop></radialGradient><clipPath id=\"am-efsane-clip\"><circle cx=\"50\" cy=\"56\" r=\"30\"></circle></clipPath></defs><circle cx=\"50\" cy=\"56\" r=\"42\" fill=\"#8B74FF\" opacity=\"0.28\"></circle><path d=\"M22 86 C9 72 7 50 18 32 M78 86 C91 72 93 50 82 32\" stroke=\"url(#am-efsane-gold)\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"></path><g fill=\"url(#am-efsane-gold)\"><ellipse cx=\"14\" cy=\"74\" rx=\"7\" ry=\"3.4\" transform=\"rotate(-55 14 74)\"></ellipse><ellipse cx=\"9.5\" cy=\"62\" rx=\"7\" ry=\"3.4\" transform=\"rotate(-78 9.5 62)\"></ellipse><ellipse cx=\"10\" cy=\"49\" rx=\"7\" ry=\"3.4\" transform=\"rotate(-100 10 49)\"></ellipse><ellipse cx=\"14.5\" cy=\"37\" rx=\"7\" ry=\"3.4\" transform=\"rotate(-122 14.5 37)\"></ellipse><ellipse cx=\"86\" cy=\"74\" rx=\"7\" ry=\"3.4\" transform=\"rotate(55 86 74)\"></ellipse><ellipse cx=\"90.5\" cy=\"62\" rx=\"7\" ry=\"3.4\" transform=\"rotate(78 90.5 62)\"></ellipse><ellipse cx=\"90\" cy=\"49\" rx=\"7\" ry=\"3.4\" transform=\"rotate(100 90 49)\"></ellipse><ellipse cx=\"85.5\" cy=\"37\" rx=\"7\" ry=\"3.4\" transform=\"rotate(122 85.5 37)\"></ellipse></g><circle cx=\"50\" cy=\"56\" r=\"33\" fill=\"url(#am-efsane-gold)\"></circle><circle cx=\"50\" cy=\"56\" r=\"28\" fill=\"url(#am-efsane-core)\"></circle><circle cx=\"50\" cy=\"56\" r=\"24\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.3\" stroke-width=\"1\" stroke-dasharray=\"2 2.5\"></circle><path d=\"M50 42 V60\" stroke=\"#FFFFFF\" stroke-width=\"7.5\" stroke-linecap=\"round\"></path><circle cx=\"50\" cy=\"70\" r=\"5\" fill=\"#FF8A3D\"></circle><path d=\"M33 28 L36 12 L44 21 L50 7 L56 21 L64 12 L67 28 Z\" fill=\"url(#am-efsane-gold)\" stroke=\"#8A5300\" stroke-width=\"0.8\" stroke-linejoin=\"round\"></path><rect x=\"32\" y=\"27\" width=\"36\" height=\"6\" rx=\"2\" fill=\"#B77700\"></rect><circle cx=\"50\" cy=\"30\" r=\"2\" fill=\"#FF6B57\"></circle><circle cx=\"41\" cy=\"30\" r=\"1.6\" fill=\"#7FD3F5\"></circle><circle cx=\"59\" cy=\"30\" r=\"1.6\" fill=\"#7FD3F5\"></circle><path d=\"M30 42 A28 28 0 0 1 70 42 Q50 34 30 42 Z\" fill=\"#FFFFFF\" opacity=\"0.2\"></path></svg>"};
+  var AK = ['bakir', 'bronz', 'gumus', 'altin', 'zumrut', 'yakut', 'elmas', 'efsane'];
+  ray.innerHTML = LIG.map(function (l, i) { return '<div class="lk" style="--c:' + l[1] + '"><span class="no">0' + (i + 1) + '</span><div class="amb-k">' + AMB[AK[i]] + '</div><b>' + l[0] + '</b><span>' + l[2] + '</span></div>'; }).join('');
+  var lk = $$('.lk', L);
+  function lig(p) {
+    var fazla = Math.max(0, ray.scrollWidth - innerWidth), t = eio(ar(p, .06, .94));
+    ray.style.transform = 'translateX(' + -fazla * t + 'px)';
+    var orta = innerWidth / 2;
+    lk.forEach(function (c, i) { var r = c.getBoundingClientRect(), dx = (r.left + r.width / 2 - orta) / innerWidth; c.style.transform = 'translateY(' + Math.abs(dx) * 40 + 'px) rotate(' + dx * 6 + 'deg) scale(' + (1 - Math.min(.12, Math.abs(dx) * .15)) + ')'; });
+  }
+
+  // 5 · Sınavlar
+  var SN = $('#sinav'), cp = $('.cipler', SN);
+  var AD = ['KPSS', 'TYT', 'AYT', 'LGS', 'ÖABT', 'AGS', 'ALES', 'DGS', 'YDS', 'YÖKDİL', 'EKPSS', 'MSÜ', 'TUS', 'DUS', 'Ehliyet', 'İSG', 'SRC', 'ÖGG', 'SEGEM', 'SPL', 'Hâkimlik', 'YÖS', 'IELTS', 'TOEFL', 'SAT'], REN = ['', 'mor', 'tur', 'sar'];
+  cp.innerHTML = AD.map(function (a, i) { return '<span class="cip ' + REN[i % 4] + '">' + a + '</span>'; }).join('');
+  var cips = $$('.cip', cp), R = [], g = 11; function rn() { g = (g * 1103515245 + 12345) % 2147483648; return g % 10000 / 10000; }
+  cips.forEach(function () { R.push([rn() * 2 - 1, rn() * 2 - 1, rn() * 2 - 1, rn()]); });
+  function sinav(p) {
+    satirlar(SN, 0, .14, p);
+    var W = cp.clientWidth, H = cp.clientHeight, kol = mobil() ? 5 : 7, sat = Math.ceil(AD.length / kol);
+    cips.forEach(function (c, i) {
+      var t = eo(ar(p, .1 + R[i][3] * .2, .5 + R[i][3] * .2));
+      var hx = ((i % kol) + .5) / kol * W - c.offsetWidth / 2, hy = (Math.floor(i / kol) + .5) / sat * H - c.offsetHeight / 2;
+      var bx = W / 2 + R[i][0] * W * .9, by = H / 2 + R[i][1] * H * 1.4, bz = 400 + R[i][2] * 300;
+      c.style.transform = 'translate3d(' + mix(bx, hx, t) + 'px,' + mix(by, hy, t) + 'px,' + mix(bz, 0, t) + 'px) rotate(' + (1 - t) * R[i][2] * 90 + 'deg)';
+      c.style.opacity = cl(t * 2, 0, 1);
+    });
+  }
+
+  // Son: kayan yazılar
+  var SON = $('#son'), kay = $$('.kayan', SON);
+  function sonC() { var r = SON.getBoundingClientRect(), t = 1 - (r.top + r.height) / (innerHeight + r.height); kay[0].style.transform = 'translateX(' + (-t * 40) + '%)'; kay[1].style.transform = 'translateX(' + (t * 40 - 40) + '%)'; }
+
+  var F = { acilis: acilis, soru: soru, duello: duello, arena: arena, lig: lig, sinav: sinav };
+  var hedef = {}, simdi = {}, calisiyor = false, cizgi = $('.cizgi');
+  function olc() { var y = scrollY, H = innerHeight; sah.forEach(function (s) { hedef[s.id] = AZ ? 1 : cl((y - s.offsetTop) / Math.max(1, s.offsetHeight - H), 0, 1); if (simdi[s.id] == null) simdi[s.id] = hedef[s.id]; }); }
+  function kare() {
+    var devam = false;
+    sah.forEach(function (s) {
+      var a = simdi[s.id], b = hedef[s.id], n = AZ ? b : a + (b - a) * .14;
+      if (Math.abs(b - n) < .0004) n = b; else devam = true;
+      simdi[s.id] = n;
+      var r = s.getBoundingClientRect(); if (r.bottom > -50 && r.top < innerHeight + 50) F[s.id](n);
+    });
+    sonC();
+    cizgi.style.setProperty('--genel', cl(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight), 0, 1));
+    if (devam) requestAnimationFrame(kare); else calisiyor = false;
+  }
+  function tetik() { olc(); if (!calisiyor) { calisiyor = true; requestAnimationFrame(kare); } }
+  addEventListener('scroll', tetik, { passive: true });
+  addEventListener('resize', function () { olc(); sah.forEach(function (s) { F[s.id](simdi[s.id] = hedef[s.id]); }); });
+  olc(); sah.forEach(function (s) { F[s.id](simdi[s.id]); }); sonC();
+  // açılış: başlık satırları yukarı süzülerek gelir (bir kez)
+  if (!AZ) {
+    var bas = performance.now(), sat = $$('#acilis .satir>span');
+    (function giris(t) { var k = cl((t - bas) / 900, 0, 1); sat.forEach(function (s, i) { var u = eo(cl(k * 1.4 - i * .18, 0, 1)); s.style.transform = 'translateY(' + (1 - u) * 105 + '%)'; }); if (k < 1) requestAnimationFrame(giris); })(bas);
+  }
+})();
+</script>
+</body></html>
