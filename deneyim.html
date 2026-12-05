@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hadi Bil · Kaydır ve yarış</title>
+<meta name="description" content="Bir soru, bir rakip, 100 kişilik Arena ve Bakır’dan Efsane’ye lig. Hadi Bil’i kaydırarak tanı.">
+<link rel="canonical" href="https://hadibilapp.com.tr/deneyim.html">
+<meta name="theme-color" content="#16123A">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="192x192" href="ikon-192.png">
+<link rel="stylesheet" href="yazi/yazi.css">
+<style>
+:root{--gece:#16123A;--gece2:#211B52;--mor:#5B3DF5;--mor2:#A897FF;--turuncu:#FF8A3D;--turuncu2:#C9621F;--sari:#FFD84D;--lavanta:#F4F2FB;--yesil:#1F9D6B;--yesil2:#3DDC97;--kirmizi:#E5484D;
+--bas:"Bricolage Grotesque",system-ui,sans-serif;--govde:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--gece);color:#fff;font:16px/1.55 var(--govde)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sari);outline-offset:3px;border-radius:8px}
+.ust{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px 20px;pointer-events:none}
+.ust a{pointer-events:auto}
+.marka{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px/1 var(--bas);letter-spacing:-.02em}
+.marka img{width:34px;height:34px;border-radius:10px}
+.ust .indir{margin-left:auto;background:var(--turuncu);color:var(--gece);text-decoration:none;font-weight:800;padding:10px 16px;border-radius:12px;box-shadow:0 3px 0 var(--turuncu2)}
+.ilerleme{position:fixed;left:0;top:0;height:3px;background:var(--sari);width:calc(var(--genel,0)*100%);z-index:21}
+
+.sahne{position:relative}
+.sahne>.sabit{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.etiket{font:700 13px/1 var(--govde);letter-spacing:.04em;color:var(--mor2);margin:0 0 14px}
+h2{font:800 clamp(32px,6.2vw,72px)/1.02 var(--bas);letter-spacing:-.03em;margin:0}
+.alt{color:#CFC8F7;font-size:clamp(16px,1.6vw,19px);max-width:30em;margin:14px 0 0}
+
+/* 1 · Soru */
+#soru .kutu{width:min(680px,92vw)}
+#soru .sure{display:flex;align-items:center;gap:12px;margin-bottom:22px;opacity:calc(min(1,var(--p)*6))}
+#soru .sure .cubuk{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
+#soru .sure .cubuk i{display:block;height:100%;background:linear-gradient(90deg,var(--sari),var(--turuncu));width:calc(100% - var(--sure,0)*100%);border-radius:8px}
+#soru .sure b{font:800 22px/1 var(--bas);min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+#soru .kat{display:inline-flex;gap:8px;align-items:center;background:#2A2366;border-radius:10px;padding:6px 10px;font-weight:800;font-size:13px;color:#BDB2FF}
+.metin{font:800 clamp(28px,4.6vw,52px)/1.12 var(--bas);letter-spacing:-.02em;margin:0 0 28px}
+.metin span{opacity:.12;transition:opacity .15s}
+.metin span.on{opacity:1}
+.siklar{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;padding:0;margin:0}
+.siklar li{display:flex;align-items:center;gap:12px;background:#fff;color:var(--gece);border-radius:18px;padding:16px 18px;font:800 clamp(18px,2.4vw,24px)/1 var(--bas);
+  transform:translateY(calc((1 - var(--g,0))*40px)) scale(calc(.94 + var(--g,0)*.06));opacity:var(--g,0);transition:background .25s,color .25s,opacity .25s}
+.siklar li b{width:34px;height:34px;border-radius:10px;background:var(--lavanta);display:grid;place-items:center;font-size:16px;flex:0 0 auto}
+.siklar li.dogru{background:var(--yesil2);color:#06331F}.siklar li.dogru b{background:#fff}
+.siklar li.soluk{opacity:.28}
+.puan{position:absolute;right:6%;top:30%;font:800 clamp(40px,7vw,84px)/1 var(--bas);color:var(--sari);transform:translateY(calc((1 - var(--pp,0))*40px)) rotate(-6deg);opacity:var(--pp,0);text-shadow:0 6px 0 var(--turuncu2)}
+#soru .son{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:var(--gece);opacity:var(--son,0);pointer-events:none;padding:0 20px}
+#soru .son .sayi{font:800 clamp(64px,14vw,168px)/.9 var(--bas);letter-spacing:-.04em;color:var(--sari);font-variant-numeric:tabular-nums}
+
+/* 2 · Düello */
+#duello .kutu{width:min(980px,94vw);display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(12px,3vw,40px);align-items:center}
+.oyuncu{text-align:center;transform:translateX(calc((1 - var(--gir,0))*var(--yon)*60vw))}
+.av{width:clamp(76px,11vw,120px);height:clamp(76px,11vw,120px);border-radius:32%;margin:0 auto 12px;display:grid;place-items:center;font:800 clamp(30px,4vw,44px)/1 var(--bas);color:var(--gece)}
+.oyuncu .ad{font:800 20px/1 var(--bas)}
+.oyuncu .skor{font:800 clamp(44px,7vw,84px)/1 var(--bas);font-variant-numeric:tabular-nums;margin-top:8px}
+.pipler{display:flex;gap:5px;justify-content:center;margin-top:14px}
+.pipler i{width:clamp(14px,2vw,20px);height:clamp(14px,2vw,20px);border-radius:6px;background:rgba(255,255,255,.12);transition:background .2s,transform .2s}
+.pipler i.d{background:var(--yesil2);transform:scale(1.08)}.pipler i.y{background:var(--kirmizi)}
+.vs{font:800 clamp(34px,5vw,60px)/1 var(--bas);color:var(--turuncu);opacity:var(--gir,0)}
+#duello .ust-yazi{position:absolute;top:13vh;left:0;right:0;text-align:center;padding:0 20px}
+#duello .sonuc{position:absolute;bottom:11vh;left:0;right:0;text-align:center;font:800 clamp(22px,3vw,32px)/1.2 var(--bas);opacity:var(--bitti,0);transform:translateY(calc((1 - var(--bitti,0))*20px));padding:0 20px}
+#duello .sonuc em{font-style:normal;color:var(--sari)}
+
+/* 3 · Arena */
+#arena .kutu{width:min(1100px,94vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,70px);align-items:center}
+.saat{display:inline-flex;align-items:baseline;gap:10px;background:#2A2366;border-radius:14px;padding:8px 14px;margin-bottom:18px;font-weight:800;color:#BDB2FF}
+.saat b{font:800 24px/1 var(--bas);color:#fff}
+.sayaclar{display:flex;gap:28px;margin-top:26px}
+.sayaclar div{font:800 clamp(40px,5vw,64px)/1 var(--bas);font-variant-numeric:tabular-nums}
+.sayaclar small{display:block;font:700 13px/1.2 var(--govde);color:#CFC8F7;margin-top:6px}
+.izgara{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,.9vw,10px);aspect-ratio:1;width:100%;max-width:460px;justify-self:center}
+.izgara i{border-radius:50%;background:var(--mor2);transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s,opacity .35s}
+.izgara i.el{background:var(--kirmizi);opacity:.12;transform:scale(.45)}
+.izgara i.kral{background:var(--sari);transform:scale(1.9);box-shadow:0 0 0 6px rgba(255,216,77,.25),0 0 40px rgba(255,216,77,.6);z-index:1}
+#arena .kazan{font:800 clamp(24px,3vw,34px)/1.15 var(--bas);color:var(--sari);margin-top:22px;opacity:var(--bitti,0)}
+
+/* 4 · Lig */
+#lig .kutu{width:min(1100px,94vw)}
+.merdiven{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(6px,1.2vw,14px);align-items:end;height:min(46vh,380px);margin-top:34px}
+.basamak{border-radius:16px 16px 6px 6px;position:relative;opacity:calc(.25 + var(--a,0)*.75);transform:translateY(calc((1 - var(--a,0))*24px));display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}
+.basamak span{font:800 clamp(10px,1.3vw,15px)/1 var(--bas);color:rgba(22,18,58,.85);writing-mode:horizontal-tb}
+.rozet{position:absolute;left:calc(var(--x,0)*100%);bottom:calc(var(--y,0)*100% + 14px);transform:translateX(-50%);transition:left .2s linear,bottom .2s linear}
+.rozet i{display:block;width:clamp(30px,3.6vw,44px);height:clamp(30px,3.6vw,44px);border-radius:50%;background:#fff;border:4px solid var(--sari);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.merdiven-sar{position:relative}
+#lig .lig-ad{font:800 clamp(40px,7vw,88px)/1 var(--bas);letter-spacing:-.03em;margin-top:10px;min-height:1em}
+
+/* 5 · Sınavlar */
+#sinav .kutu{width:min(1000px,94vw);text-align:center}
+.cipler{position:relative;height:min(52vh,420px);margin-top:28px}
+.cip{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r));background:#fff;color:var(--gece);font:800 clamp(13px,1.6vw,18px)/1 var(--bas);padding:10px 14px;border-radius:12px;white-space:nowrap;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.cip.mor{background:var(--mor);color:#fff}.cip.tur{background:var(--turuncu)}.cip.sar{background:var(--sari)}
+
+/* Son */
+.son-cagri{min-height:100vh;display:grid;place-items:center;text-align:center;padding:80px 20px;background:radial-gradient(60% 60% at 50% 40%,#2A2366,var(--gece))}
+.dugmeler{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.dug{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;border-radius:16px;font:800 17px/1 var(--govde);text-decoration:none}
+.dug-ana{background:var(--turuncu);color:var(--gece);box-shadow:0 5px 0 var(--turuncu2)}
+.dug-cizgi{border:2px solid rgba(255,255,255,.35);color:#fff}
+.kucuk{color:#9C94C9;font-size:13px;max-width:40em;margin:40px auto 0}
+
+@media (max-width:760px){
+  .sahne>.sabit{padding-top:64px}
+  #duello .kutu{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;width:100%;padding:0 10px}
+  #duello .ust-yazi{top:calc(64px + 4vh)}
+  .oyuncu .skor{font-size:44px}
+  .pipler{gap:3px;flex-wrap:wrap;max-width:150px;margin-left:auto;margin-right:auto}
+  .pipler i{width:11px;height:11px;border-radius:4px}
+  .vs{font-size:26px}
+  #arena .kutu{grid-template-columns:1fr;gap:22px}
+  #arena .izgara{max-width:min(320px,70vw)}
+  .sayaclar{margin-top:14px}
+  .basamak span{display:none}
+  .siklar{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .siklar li,.izgara i,.rozet,.metin span{transition:none}
+}
+</style>
+</head><body>
+<div class="ilerleme" aria-hidden="true"></div>
+<header class="ust"><a class="marka" href="./"><img src="ikon-192.png" alt="" width="34" height="34">hadi bil</a><a class="indir" href="indir.html?k=site_deneyim">İndir</a></header>
+<main>
+
+<section class="sahne" id="soru" data-boy="320" aria-label="Bir soru, yirmi saniye">
+<div class="sabit"><div class="kutu">
+  <div class="sure" aria-hidden="true"><span class="kat">BİLİM</span><div class="cubuk"><i></i></div><b class="sn">20</b></div>
+  <p class="metin" aria-label="Halley kuyruklu yıldızı Dünya’dan yaklaşık kaç yılda bir görülür?"></p>
+  <ol class="siklar" aria-label="Şıklar"><li data-i="0"><b>A</b>50</li><li data-i="1" class="d"><b>B</b>76</li><li data-i="2"><b>C</b>100</li><li data-i="3"><b>D</b>120</li></ol>
+</div>
+<div class="puan" aria-hidden="true">+20</div>
+<div class="son"><div><p class="etiket">Hadi Bil’de</p><div class="sayi" aria-label="69.948">0</div><p class="alt" style="margin:12px auto 0">soru var ve her birinin açıklaması var. Bilmediğini öğren, bildiğinle yarış.</p></div></div>
+</div></section>
+
+<section class="sahne" id="duello" data-boy="260" aria-label="Bire bir düello">
+<div class="sabit">
+  <div class="ust-yazi"><p class="etiket">Bire bir düello</p><h2>Aynı 10 soru. Hızlı olan kazanır.</h2></div>
+  <div class="kutu">
+    <div class="oyuncu" style="--yon:-1"><div class="av" style="background:var(--sari)">S</div><div class="ad">sen</div><div class="skor" data-o="0">0</div><div class="pipler" data-o="0"></div></div>
+    <div class="vs" aria-hidden="true">VS</div>
+    <div class="oyuncu" style="--yon:1"><div class="av" style="background:var(--mor2)">R</div><div class="ad">rakibin</div><div class="skor" data-o="1">0</div><div class="pipler" data-o="1"></div></div>
+  </div>
+  <p class="sonuc">8 doğruya 8 doğru. Ama sen <em>2,4 saniye</em> daha hızlıydın.</p>
+</div></section>
+
+<section class="sahne" id="arena" data-boy="340" aria-label="Akşam Arenası">
+<div class="sabit"><div class="kutu">
+  <div>
+    <div class="saat">Her akşam <b>20:00</b></div>
+    <h2>100 kişi başlar.<br>Biri kalır.</h2>
+    <p class="alt">Akşam Arenası’nda herkese aynı 50 soru gelir, kolaydan zora. Tek yanlışta elenirsin.</p>
+    <div class="sayaclar"><div><span class="soru-no">1</span><small>. soru</small></div><div><span class="kalan">100</span><small>oyuncu kaldı</small></div></div>
+    <p class="kazan">Son kalan sensin.</p>
+  </div>
+  <div class="izgara" aria-hidden="true"></div>
+</div></div></section>
+
+<section class="sahne" id="lig" data-boy="240" aria-label="Haftalık lig">
+<div class="sabit"><div class="kutu">
+  <p class="etiket">Haftalık lig</p>
+  <h2>Bakır’dan Efsane’ye.</h2>
+  <p class="alt">Puan satın alınamaz. Sıralamada yalnızca maçlarda kazandığın puan sayılır.</p>
+  <div class="merdiven-sar"><div class="merdiven"></div><div class="rozet" aria-hidden="true"><i></i></div></div>
+  <div class="lig-ad" aria-live="off">Bakır</div>
+</div></div></section>
+
+<section class="sahne" id="sinav" data-boy="220" aria-label="Sınavlar">
+<div class="sabit"><div class="kutu">
+  <p class="etiket">Sınavlar</p>
+  <h2>35’ten fazla sınav. Tek uygulama.</h2>
+  <p class="alt" style="margin-left:auto;margin-right:auto">Süreli deneme çöz, yanlışların ayrı listede birikir, aynı sınava çalışanla düello yap.</p>
+  <div class="cipler" aria-hidden="true"></div>
+</div></div></section>
+
+<section class="son-cagri" aria-labelledby="son-bas"><div>
+  <h2 id="son-bas">Rakibin hazır. Sen?</h2>
+  <p class="alt" style="margin:14px auto 0">Ücretsiz. Android, iPhone ve web.</p>
+  <div class="dugmeler"><a class="dug dug-ana" href="indir.html?k=site_deneyim">Hadi Bil’i indir</a><a class="dug dug-cizgi" href="oyna/">Webden oyna</a></div>
+  <p class="kucuk">Hadi Bil bağımsız bir uygulamadır; ÖSYM, MEB ya da başka bir resmî kurumla bağlantısı yoktur. Sorular sınav formatında özgün olarak hazırlanmıştır.</p>
+</div></section>
+</main>
+
+<script>
+(function () {
+  var AZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cl = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
+  var ar = function (p, a, b) { return cl((p - a) / (b - a), 0, 1); };   // p'nin [a,b] içindeki yeri
+  var nf = function (n) { return Math.round(n).toLocaleString('tr-TR'); };
+  var sah = [].slice.call(document.querySelectorAll('.sahne'));
+  sah.forEach(function (s) { s.style.height = AZ ? 'auto' : (s.dataset.boy + 'vh'); });
+
+  // 1 · Soru
+  var S = document.getElementById('soru'), metin = S.querySelector('.metin');
+  var kel = metin.getAttribute('aria-label').split(' ');
+  metin.innerHTML = kel.map(function (k) { return '<span aria-hidden="true">' + k + '</span>'; }).join(' ');
+  var kSp = metin.querySelectorAll('span'), sik = S.querySelectorAll('.siklar li'), sn = S.querySelector('.sn'), sayi = S.querySelector('.son .sayi');
+  function soru(p) {
+    var a = ar(p, .02, .22); kSp.forEach(function (s, i) { s.classList.toggle('on', i < Math.ceil(a * kSp.length)); });
+    sik.forEach(function (li, i) { li.style.setProperty('--g', ar(p, .2 + i * .04, .3 + i * .04)); });
+    var su = ar(p, .32, .6); S.style.setProperty('--sure', su); sn.textContent = Math.max(0, Math.ceil(20 - su * 13));
+    var c = p > .62; sik.forEach(function (li) { li.classList.toggle('dogru', c && li.classList.contains('d')); li.classList.toggle('soluk', c && !li.classList.contains('d')); });
+    S.style.setProperty('--pp', ar(p, .62, .7) * (1 - ar(p, .76, .8)));
+    var s = ar(p, .8, .86); S.style.setProperty('--son', s); sayi.textContent = nf(69948 * (1 - Math.pow(1 - ar(p, .84, .97), 3)));
+  }
+
+  // 2 · Düello (10 soru: d doğru, y yanlış; puan hız katkılı)
+  var D = document.getElementById('duello');
+  var DS = [['d', 'd', 'y', 'd', 'd', 'd', 'y', 'd', 'd', 'd'], ['d', 'y', 'd', 'd', 'd', 'y', 'd', 'd', 'd', 'd']];
+  var PU = [[18, 17, 0, 19, 16, 18, 0, 17, 19, 18], [15, 0, 14, 16, 15, 0, 16, 14, 15, 13]];
+  var pip = D.querySelectorAll('.pipler'), skor = D.querySelectorAll('.skor');
+  pip.forEach(function (el) { el.innerHTML = new Array(11).join('<i></i>'); });
+  function duello(p) {
+    D.style.setProperty('--gir', ar(p, 0, .16));
+    var n = Math.floor(ar(p, .18, .84) * 10 + 1e-6);
+    [0, 1].forEach(function (o) {
+      var t = 0; pip[o].querySelectorAll('i').forEach(function (i, k) { i.className = k < n ? DS[o][k] : ''; if (k < n) t += PU[o][k]; });
+      skor[o].textContent = t;
+    });
+    D.style.setProperty('--bitti', ar(p, .86, .93));
+  }
+
+  // 3 · Arena: 100 nokta, sabit sırayla elenir; 50. soruda 1 kişi kalır
+  var A = document.getElementById('arena'), iz = A.querySelector('.izgara');
+  iz.innerHTML = new Array(101).join('<i></i>');
+  var nok = iz.querySelectorAll('i'), sira = [], h = 7;
+  for (var i = 0; i < 100; i++) sira.push(i);
+  for (i = 99; i > 0; i--) { h = (h * 1103515245 + 12345) % 2147483648; var j = h % (i + 1); var t = sira[i]; sira[i] = sira[j]; sira[j] = t; }
+  var kralI = sira[99], qNo = A.querySelector('.soru-no'), kalan = A.querySelector('.kalan');
+  function arena(p) {
+    var q = ar(p, .06, .8), soruNo = Math.max(1, Math.ceil(q * 50));
+    var el = Math.round(99 * Math.pow(q, 1.15));   // 50. soruya kadar 99 kişi elenir
+    for (var k = 0; k < 100; k++) nok[sira[k]].classList.toggle('el', k < el);
+    nok[kralI].classList.toggle('kral', p > .82);
+    qNo.textContent = soruNo; kalan.textContent = 100 - el;
+    A.style.setProperty('--bitti', ar(p, .82, .88));
+  }
+
+  // 4 · Lig
+  var L = document.getElementById('lig'), LIG = [['Bakır', '#C07A45'], ['Bronz', '#D4955A'], ['Gümüş', '#B9C0CC'], ['Altın', '#F2C230'], ['Zümrüt', '#2FC48D'], ['Yakut', '#E2476E'], ['Elmas', '#6FD3FA'], ['Efsane', '#A47BFF']];
+  var mer = L.querySelector('.merdiven'), roz = L.querySelector('.rozet'), ligAd = L.querySelector('.lig-ad');
+  mer.innerHTML = LIG.map(function (l, i) { return '<div class="basamak" style="height:' + (22 + i * 11) + '%;background:' + l[1] + '"><span>' + l[0] + '</span></div>'; }).join('');
+  var bas = mer.querySelectorAll('.basamak');
+  function lig(p) {
+    var q = ar(p, .08, .86) * 7, k = Math.min(7, Math.floor(q + 1e-6));
+    bas.forEach(function (b, i) { b.style.setProperty('--a', cl(q - i + 1, 0, 1)); });
+    var x = (q + .5) / 8, yA = (22 + Math.floor(q) * 11), yB = (22 + Math.min(7, Math.floor(q) + 1) * 11), fr = q - Math.floor(q);
+    var y = (fr < .7 ? yA : yA + (yB - yA) * ((fr - .7) / .3)) / 100;
+    roz.style.setProperty('--x', x); roz.style.setProperty('--y', y);
+    roz.querySelector('i').style.borderColor = LIG[k][1];
+    ligAd.textContent = LIG[k][0]; ligAd.style.color = LIG[k][1];
+  }
+
+  // 5 · Sınavlar: dağınık çipler ızgaraya oturur
+  var SN = document.getElementById('sinav'), cp = SN.querySelector('.cipler');
+  var AD = ['KPSS', 'TYT', 'AYT', 'LGS', 'ÖABT', 'AGS', 'ALES', 'DGS', 'YDS', 'YÖKDİL', 'EKPSS', 'MSÜ', 'TUS', 'DUS', 'Ehliyet', 'İSG', 'SRC', 'ÖGG', 'SEGEM', 'SPL', 'Hâkimlik', 'YÖS', 'IELTS', 'TOEFL', 'SAT'];
+  var REN = ['', 'mor', 'tur', 'sar'];
+  cp.innerHTML = AD.map(function (a, i) { return '<span class="cip ' + REN[i % 4] + '">' + a + '</span>'; }).join('');
+  var cips = cp.querySelectorAll('.cip'), bas0 = [], g = 11;
+  cips.forEach(function () { g = (g * 1103515245 + 12345) % 2147483648; var a = g % 1000 / 1000; g = (g * 1103515245 + 12345) % 2147483648; var b = g % 1000 / 1000; g = (g * 1103515245 + 12345) % 2147483648; bas0.push([a * 120 - 10, b * 140 - 20, (g % 60) - 30]); });
+  function sinav(p) {
+    var q = 1 - Math.pow(1 - ar(p, .05, .7), 3), kol = innerWidth < 760 ? 5 : 7;
+    cips.forEach(function (c, i) {
+      var sx = (i % kol + .5) / kol * 100, sy = (Math.floor(i / kol) + .5) / Math.ceil(AD.length / kol) * 100;
+      c.style.setProperty('--x', (bas0[i][0] + (sx - bas0[i][0]) * q) + '%');
+      c.style.setProperty('--y', (bas0[i][1] + (sy - bas0[i][1]) * q) + '%');
+      c.style.setProperty('--r', (bas0[i][2] * (1 - q)) + 'deg');
+    });
+  }
+
+  var F = { soru: soru, duello: duello, arena: arena, lig: lig, sinav: sinav };
+  var bekle = false;
+  function ciz() {
+    bekle = false;
+    var y = scrollY, H = innerHeight;
+    sah.forEach(function (s) {
+      var p = AZ ? 1 : cl((y - s.offsetTop) / Math.max(1, s.offsetHeight - H), 0, 1);
+      F[s.id](p);
+    });
+    document.documentElement.style.setProperty('--genel', cl(y / Math.max(1, document.body.scrollHeight - H), 0, 1));
+  }
+  addEventListener('scroll', function () { if (!bekle) { bekle = true; requestAnimationFrame(ciz); } }, { passive: true });
+  addEventListener('resize', ciz);
+  ciz();
+})();
+</script>
+</body></html>
