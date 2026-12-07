@@ -26,6 +26,7 @@
 <h1>Hadi Bil’e katıl</h1>
 <p class="ac">Düello, canlı yarış, her akşam Arena ve KPSS’den LGS’ye sınav sorularıyla ücretsiz bilgi yarışması.</p>
 <p id="davet" class="not" hidden></p>
+<div id="meydan" class="davet-kutu" hidden><strong>Sana meydan okundu ⚔️</strong><p class="not" style="margin:6px 0 10px">Arkadaşın Hadi Bil’de bir düelloyu bitirdi. Aynı soruları çöz, skorunu geçebilecek misin?</p><a id="mac" class="dug dug-ana" href="#">Uygulamada meydan okumayı aç</a><p class="not" style="margin:10px 0 0">Uygulama yüklü değilse önce indir; Android’de kurup hesabını açınca meydan okuma kendiliğinden gelir. iPhone’da kurduktan sonra bu bağlantıya yeniden dokun.</p></div>
 <div id="oda" class="davet-kutu" hidden><strong>Özel oda davetin var</strong><div class="kod" id="odakod"></div><a id="ac" class="dug dug-ana" href="#">Uygulamada odayı aç</a><p class="not" style="margin:10px 0 0">Uygulama yüklü değilse önce indir; açınca Özel oda › Odaya katıl’a bu kodu yaz. Bilgisayardaysan “Webde oyna” ile hemen katıl.</p></div>
 <div id="grup" class="davet-kutu" hidden><strong>Grup davetin var</strong><div class="kod" id="grupkod"></div><a id="gac" class="dug dug-ana" href="#">Uygulamada gruba katıl</a><p class="not" style="margin:10px 0 0">Uygulama yüklü değilse önce indir; Android’de kurunca gruba kendiliğinden katılırsın, iPhone’da Grup › Davet koduyla katıl’a bu kodu yaz.</p></div>
 <div class="dugmeler">
@@ -37,7 +38,7 @@
 <footer class="alt-bilgi"><div class="sar">
 <div><a class="marka" href="./" style="margin-bottom:14px"><img src="ikon-192.png" alt="" width="38" height="38">hadi bil</a>
 <p style="margin:0;max-width:30em">Arkadaşlarınla ve Türkiye’nin dört bir yanından oyuncularla bilgi yarıştırdığın ücretsiz oyun.</p></div>
-<div><h3>Oyun</h3><ul><li><a href="oyna/">Webden oyna</a></li><li><a href="https://play.google.com/store/apps/details?id=app.hadibil" target="_blank" rel="noopener">Google Play</a></li><li><a href="https://apps.apple.com/tr/app/hadi-bil/id6833868435" target="_blank" rel="noopener">App Store</a></li><li><a href="indir.html">Uygulamayı indir</a></li><li><a href="./#destek">Destek</a></li><li><a href="mailto:hadibilapp@gmail.com">hadibilapp@gmail.com</a></li></ul>
+<div><h3>Oyun</h3><ul><li><a href="oyna/">Webden oyna</a></li><li><a href="https://play.google.com/store/apps/details?id=app.hadibil" target="_blank" rel="noopener">Google Play</a></li><li><a href="https://apps.apple.com/tr/app/hadi-bil/id6833868435" target="_blank" rel="noopener">App Store</a></li><li><a href="indir.html">Uygulamayı indir</a></li><li><a href="ogretmen.html">Öğretmenler için</a></li><li><a href="./#destek">Destek</a></li><li><a href="mailto:hadibilapp@gmail.com">hadibilapp@gmail.com</a></li></ul>
 <h3 style="margin-top:22px">Bizi takip et</h3><ul><li><a href="https://www.instagram.com/hadibilapp" target="_blank" rel="noopener me">Instagram<span class="gz"> (yeni sekmede açılır)</span></a></li><li><a href="https://www.tiktok.com/@hadibilapp" target="_blank" rel="noopener me">TikTok<span class="gz"> (yeni sekmede açılır)</span></a></li><li><a href="https://www.youtube.com/@hadibilapp" target="_blank" rel="noopener me">YouTube<span class="gz"> (yeni sekmede açılır)</span></a></li><li><a href="https://www.facebook.com/hadibilapp" target="_blank" rel="noopener me">Facebook<span class="gz"> (yeni sekmede açılır)</span></a></li></ul></div>
 <div><h3>Yasal</h3><ul><li><a href="gizlilik.html">Gizlilik ve KVKK</a></li><li><a href="kosullar.html">Kullanım Koşulları</a></li><li><a href="acik-riza.html">Açık Rıza Metni</a></li><li><a href="hesap-silme.html">Hesap ve veri silme</a></li></ul></div>
 <p class="kucuk">Hadi Bil bağımsız bir uygulamadır; ÖSYM, MEB ya da başka bir resmî kurumla bağlantısı yoktur. Sorular sınav formatında özgün olarak hazırlanmıştır. © 2026 Hadi Bil</p>
@@ -52,19 +53,28 @@
   // Grup daveti (?grup=HB-1234): kod Play kurulum bilgisine de yazılır, Android'de kurup hesap açınca gruba kendiliğinden katılınır
   var grup = (Q.get('grup') || '').trim(); if (!/^[A-Z0-9ÇĞİÖŞÜ]{1,5}-?[0-9]{4}$/.test(grup)) grup = '';
   var oda = (Q.get('oda') || '').toUpperCase(); if (!/^[A-Z]{3}-[0-9]{2}$/.test(oda)) oda = '';
+  // Meydan okuma (?meydan=K7P2QX): aynı soruları kurucunun skoruna karşı çözme bağlantısı; Play kurulum bilgisine de yazılır
+  var meydan = (Q.get('meydan') || '').toUpperCase(); if (!/^[A-HJ-NP-Z2-9]{6}$/.test(meydan)) meydan = '';
   // utm_source/utm_medium: Play Console kaynağı kendisi gösterir (Kullanıcı edinme › UTM; uygulama izni gerekmez). kaynak= uygulama sayacı için kalır.
-  var ref = [k ? 'davet=' + k : '', kay ? 'kaynak=' + kay : '', kay ? 'utm_source=' + kay + '&utm_medium=link' : '', grup ? 'grup=' + encodeURIComponent(grup) : ''].filter(Boolean).join('&');
+  var ref = [k ? 'davet=' + k : '', kay ? 'kaynak=' + kay : '', kay ? 'utm_source=' + kay + '&utm_medium=link' : '', grup ? 'grup=' + encodeURIComponent(grup) : '', meydan ? 'meydan=' + meydan : ''].filter(Boolean).join('&');
   var play = PLAY ? (ref ? PLAY + '&referrer=' + encodeURIComponent(ref) : PLAY) : '';
   if (kay && IOS) IOS += (IOS.indexOf('?') < 0 ? '?' : '&') + 'ct=' + kay;
   if (play) document.getElementById('play').href = play;
   // Webde oyna: oda, grup ve davet bilgisi web sürümüne geçer
-  var wq = [oda ? 'oda=' + oda : '', grup ? 'grup=' + encodeURIComponent(grup) : '', k ? 'davet=' + k : ''].filter(Boolean).join('&');
+  var wq = [oda ? 'oda=' + oda : '', meydan ? 'meydan=' + meydan : '', grup ? 'grup=' + encodeURIComponent(grup) : '', k ? 'davet=' + k : ''].filter(Boolean).join('&');
   document.getElementById('web').href = 'oyna/' + (wq ? '?' + wq : '');
   var ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
   if (k) { var d = document.getElementById('davet'); d.hidden = false; d.textContent = 'Seni @' + k + ' davet etti.' + (ios ? ' Uygulamayı kurunca Arkadaşlar ekranındaki “Seni biri mi davet etti?” bölümüne bu adı yaz.' : ''); }
   if (IOS) document.getElementById('ios').href = IOS;
   // Özel oda daveti (?oda=KBR-42): uygulama yüklüyse doğrudan odayı açar; Android'de yüklü değilse Play'e düşer, iPhone'da kısa bir
   // beklemeden sonra App Store'a gider (uygulama açıldıysa sayfa arka plana geçtiği için gitmez)
+  if (meydan) {
+    var mu = 'hadibil://meydan/' + meydan;
+    document.getElementById('meydan').hidden = false; document.getElementById('mac').href = mu;
+    if (/Android/i.test(ua)) { location.replace('intent://meydan/' + meydan + '#Intent;scheme=hadibil;package=app.hadibil;S.browser_fallback_url=' + encodeURIComponent(play || (location.origin + '/' + document.getElementById('web').getAttribute('href'))) + ';end'); return; }
+    if (ios) { location.href = mu; if (IOS) setTimeout(function () { if (!document.hidden) location.replace(IOS); }, 1800); return; }
+    return;
+  }
   if (oda) {
     var uyg = 'hadibil://oda/' + oda;
     document.getElementById('oda').hidden = false; document.getElementById('odakod').textContent = oda; document.getElementById('ac').href = uyg;
