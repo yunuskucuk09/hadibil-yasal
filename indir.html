@@ -26,6 +26,7 @@
 <h1>Hadi Bil’e katıl</h1>
 <p class="ac">Düello, canlı yarış, her akşam Arena ve KPSS’den LGS’ye sınav sorularıyla ücretsiz bilgi yarışması.</p>
 <p id="davet" class="not" hidden></p>
+<div id="arena" class="davet-kutu" hidden><strong>Bu akşam 20:00’de Arena’dasın ⚡</strong><p class="not" style="margin:6px 0 10px">Arkadaşın seni Akşam Arenası’na çağırdı: her akşam 20:00’de 100 kişilik canlı bilgi yarışması.</p><a id="aac" class="dug dug-ana" href="#">Uygulamada Arena’yı aç</a></div>
 <div id="meydan" class="davet-kutu" hidden><strong>Sana meydan okundu ⚔️</strong><p class="not" style="margin:6px 0 10px">Arkadaşın Hadi Bil’de bir düelloyu bitirdi. Aynı soruları çöz, skorunu geçebilecek misin?</p><a id="mac" class="dug dug-ana" href="#">Uygulamada meydan okumayı aç</a><p class="not" style="margin:10px 0 0">Uygulama yüklü değilse önce indir; Android’de kurup hesabını açınca meydan okuma kendiliğinden gelir. iPhone’da kurduktan sonra bu bağlantıya yeniden dokun.</p></div>
 <div id="oda" class="davet-kutu" hidden><strong>Özel oda davetin var</strong><div class="kod" id="odakod"></div><a id="ac" class="dug dug-ana" href="#">Uygulamada odayı aç</a><p class="not" style="margin:10px 0 0">Uygulama yüklü değilse önce indir; açınca Özel oda › Odaya katıl’a bu kodu yaz. Bilgisayardaysan “Webde oyna” ile hemen katıl.</p></div>
 <div id="grup" class="davet-kutu" hidden><strong>Grup davetin var</strong><div class="kod" id="grupkod"></div><a id="gac" class="dug dug-ana" href="#">Uygulamada gruba katıl</a><p class="not" style="margin:10px 0 0">Uygulama yüklü değilse önce indir; Android’de kurunca gruba kendiliğinden katılırsın, iPhone’da Grup › Davet koduyla katıl’a bu kodu yaz.</p></div>
@@ -55,8 +56,10 @@
   var oda = (Q.get('oda') || '').toUpperCase(); if (!/^[A-Z]{3}-[0-9]{2}$/.test(oda)) oda = '';
   // Meydan okuma (?meydan=K7P2QX): aynı soruları kurucunun skoruna karşı çözme bağlantısı; Play kurulum bilgisine de yazılır
   var meydan = (Q.get('meydan') || '').toUpperCase(); if (!/^[A-HJ-NP-Z2-9]{6}$/.test(meydan)) meydan = '';
+  // Arena daveti (?arena=1): uygulamayı Arena ekranında açar
+  var arena = Q.get('arena') === '1';
   // utm_source/utm_medium: Play Console kaynağı kendisi gösterir (Kullanıcı edinme › UTM; uygulama izni gerekmez). kaynak= uygulama sayacı için kalır.
-  var ref = [k ? 'davet=' + k : '', kay ? 'kaynak=' + kay : '', kay ? 'utm_source=' + kay + '&utm_medium=link' : '', grup ? 'grup=' + encodeURIComponent(grup) : '', meydan ? 'meydan=' + meydan : ''].filter(Boolean).join('&');
+  var ref = [k ? 'davet=' + k : '', kay ? 'kaynak=' + kay : '', kay ? 'utm_source=' + kay + '&utm_medium=link' : '', grup ? 'grup=' + encodeURIComponent(grup) : '', meydan ? 'meydan=' + meydan : '', arena ? 'arena=1' : ''].filter(Boolean).join('&');
   var play = PLAY ? (ref ? PLAY + '&referrer=' + encodeURIComponent(ref) : PLAY) : '';
   if (kay && IOS) IOS += (IOS.indexOf('?') < 0 ? '?' : '&') + 'ct=' + kay;
   if (play) document.getElementById('play').href = play;
@@ -73,6 +76,13 @@
     document.getElementById('meydan').hidden = false; document.getElementById('mac').href = mu;
     if (/Android/i.test(ua)) { location.replace('intent://meydan/' + meydan + '#Intent;scheme=hadibil;package=app.hadibil;S.browser_fallback_url=' + encodeURIComponent(play || (location.origin + '/' + document.getElementById('web').getAttribute('href'))) + ';end'); return; }
     if (ios) { location.href = mu; if (IOS) setTimeout(function () { if (!document.hidden) location.replace(IOS); }, 1800); return; }
+    return;
+  }
+  if (arena) {
+    var au = 'hadibil://arena';
+    document.getElementById('arena').hidden = false; document.getElementById('aac').href = au;
+    if (/Android/i.test(ua)) { location.replace('intent://arena#Intent;scheme=hadibil;package=app.hadibil;S.browser_fallback_url=' + encodeURIComponent(play || (location.origin + '/' + document.getElementById('web').getAttribute('href'))) + ';end'); return; }
+    if (ios) { location.href = au; if (IOS) setTimeout(function () { if (!document.hidden) location.replace(IOS); }, 1800); return; }
     return;
   }
   if (oda) {
