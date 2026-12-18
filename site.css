@@ -235,6 +235,9 @@ img{max-width:100%;display:block}
 .alt-bilgi ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .alt-bilgi a{color:#E4DEFF;text-decoration:none}
 .alt-bilgi a:hover{color:#fff;text-decoration:underline}
+.alt-bilgi .kunye{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;margin:0;font-size:13.5px;line-height:1.6;color:#C9C4E8}
+.alt-bilgi .kunye b{color:#fff}
+.alt-bilgi .kunye+.kucuk{border-top:0;padding-top:0}
 .alt-bilgi .kucuk{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-size:13px;color:#9A93C7}
 @media (max-width:760px){.alt-bilgi .sar{grid-template-columns:1fr}}
 /* Metin sayfaları (gizlilik, koşullar, hesap silme…) */
