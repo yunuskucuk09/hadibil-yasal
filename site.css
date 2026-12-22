@@ -139,6 +139,7 @@ img{max-width:100%;display:block}
 .modlar li{background:#fff;border:1px solid var(--cizgi);border-radius:18px;padding:22px 20px 20px;transition:border-color .2s,transform .2s}
 .modlar li:hover{border-color:var(--mor2);transform:translateY(-2px)}
 .modlar svg{color:var(--mor);display:block;margin-bottom:14px}
+.modlar .mod-amb{display:block;width:56px;height:56px;border-radius:15px;margin-bottom:14px}
 .modlar h3{font:800 20px/1.15 var(--bas);letter-spacing:-.01em;margin:0 0 6px}
 .modlar p{margin:0;font-size:15px;line-height:1.55;color:var(--soluk)}
 @media (max-width:1000px){.modlar{grid-template-columns:repeat(2,1fr)}}
