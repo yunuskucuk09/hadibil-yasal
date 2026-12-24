@@ -186,7 +186,7 @@ img{max-width:100%;display:block}
 .lig-bol{padding-bottom:24px}
 .lig-bol .lig{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
 .lig-bol .lig li{flex-direction:column;gap:10px;padding:18px 8px 14px;border-radius:16px;font-size:15px;text-align:center}
-.lig-bol .lig li .amb{width:56px;height:56px}
+.lig-bol .lig li .amb{width:80px;height:80px;object-fit:contain}
 @media (max-width:900px){.lig-bol .lig{grid-template-columns:repeat(4,1fr)}}
 /* Uygulama · web karşılaştırması */
 .fark{width:100%;max-width:820px;border-collapse:collapse;background:#fff;border:1px solid var(--cizgi);border-radius:18px;overflow:hidden}
