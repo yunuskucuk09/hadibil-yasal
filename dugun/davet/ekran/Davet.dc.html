@@ -210,6 +210,7 @@ acYukle(v) {
 if (v.yuk) return; v.yuk = 1; v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
 const u = v.getAttribute('data-src'), dongu = v.hasAttribute('data-acd');
 if (dongu) { v.addEventListener('playing', () => { v.style.opacity = 1; }); v.autoplay = true; }
+v.onerror = () => { v.onerror = null; v.src = u; v.load(); if (dongu) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } };
 const kur = (x) => { v.src = x; v.preload = 'auto'; v.load(); if (dongu) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } };
 fetch(u).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => kur(URL.createObjectURL(new Blob([b], { type: 'video/mp4' })))).catch(() => kur(u));
 }
