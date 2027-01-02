@@ -50,7 +50,7 @@ $('h').textContent=A?A+' sizi düğün planınıza çağırıyor':'Düğün plan
 if(!/^[A-Z0-9]{8}$/.test(K)){$('a').innerHTML='<h2>Bu davet bağlantısı eksik</h2><p>Eşinizden daveti yeniden göndermesini isteyin.</p>';return}
 $('n').textContent=K;var q='es='+K+(A?'&ad='+encodeURIComponent(A):''),M='https://play.google.com/store/apps/details?id=app.hadidugun',an=/Android/i.test(navigator.userAgent);
 $('ac').href=an?'intent://giris?'+q+'#Intent;scheme=hadidugun;package=app.hadidugun;S.browser_fallback_url='+encodeURIComponent(M)+';end':'hadidugun://giris?'+q;
-if(!an){$('ac').style.display='none';$('p').textContent='Uygulama şimdilik Android telefonlarda çalışıyor. Bu bağlantıyı Android telefonunuzdan açın.'}
+if(!an){$('ac').style.display='none';$('p').textContent='Uygulama şimdilik Android telefonlarda çalışıyor. Eşinizin gönderdiği mesajı Android bir telefondan açın ya da aşağıdaki kodu orada yazın.';[].forEach.call($('a').querySelectorAll('a.b2,p.kucuk'),function(x){if(!/2 gün/.test(x.textContent))x.style.display='none'})}
 $('kp').onclick=function(){var b=this,ol=function(){b.textContent='Kopyalandı';setTimeout(function(){b.textContent='Kodu kopyala'},2500)};if(navigator.clipboard)navigator.clipboard.writeText(K).then(ol,sec);else sec();function sec(){var r=document.createRange();r.selectNodeContents($('n'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')&&ol()}catch(e){}}};
 addEventListener('hashchange',function(){location.reload()})})();
 </script></body></html>
